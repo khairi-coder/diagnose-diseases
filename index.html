@@ -21,16 +21,73 @@
 <article class="card"><div class="card-icon" aria-hidden="true">＋</div><h3>Signs to take seriously</h3><p>Blood in urine or stool, abdominal pain, diarrhoea or other persistent symptoms deserve assessment by a qualified health worker.</p></article>
 <article class="card"><div class="card-icon" aria-hidden="true">⌂</div><h3>Testing matters</h3><p>A health facility can assess exposure and arrange appropriate urine or stool tests. Symptoms alone cannot confirm bilharzia.</p></article>
 </div></section>
-<section class="section" id="check"><div class="section-head"><div><h2>Exposure &amp; symptom guide</h2><p>Answer a few questions to get a safe next step — not a diagnosis.</p></div></div>
-<div class="panel checker"><form id="risk-form">
-<div class="question"><h3>1. Have you had skin contact with freshwater (such as a river, stream, pond or lake) recently?</h3><div class="choices"><label class="choice"><input type="radio" name="water" value="yes" required><span>Yes</span></label><label class="choice"><input type="radio" name="water" value="no"><span>No</span></label><label class="choice"><input type="radio" name="water" value="unsure"><span>Not sure</span></label></div></div>
-<div class="question"><h3>2. Was that water source in an area where bilharzia is known to occur?</h3><div class="choices"><label class="choice"><input type="radio" name="recent" value="yes" required><span>Yes</span></label><label class="choice"><input type="radio" name="recent" value="no"><span>No</span></label><label class="choice"><input type="radio" name="recent" value="unsure"><span>Not sure</span></label></div></div>
-<div class="question"><h3>3. Have you noticed blood in your urine or stool?</h3><div class="choices"><label class="choice"><input type="radio" name="blood" value="yes" required><span>Yes</span></label><label class="choice"><input type="radio" name="blood" value="no"><span>No</span></label><label class="choice"><input type="radio" name="blood" value="unsure"><span>Unsure</span></label></div></div>
-<div class="question"><h3>4. Have you had ongoing abdominal pain, diarrhoea, or other symptoms that concern you?</h3><div class="choices"><label class="choice"><input type="radio" name="other" value="yes" required><span>Yes</span></label><label class="choice"><input type="radio" name="other" value="no"><span>No</span></label><label class="choice"><input type="radio" name="other" value="unsure"><span>Unsure</span></label></div></div>
-<div class="result-actions"><button class="btn btn-teal" type="submit">See my next step</button><button class="btn btn-light" type="button" id="reset-btn">Clear answers</button></div><p class="small-note">Your answers stay in this browser session. They are not uploaded or saved to an account.</p>
+<section class="section" id="check">
+<div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Core tool · Community health workflow</div><h2>Screen, assess &amp; refer</h2><p>A structured checklist to support a conversation and help organise referral. It does not diagnose bilharzia.</p></div></div>
+<div class="workflow-banner"><strong>For community health education and referral support</strong><span>Do not enter names, phone numbers or other identifying details. This prototype keeps records on this device only.</span></div>
+<div class="panel screening-panel">
+<form id="screen-form">
+<div class="form-section">
+<div class="form-section-title"><span>01</span><div><h3>Visit details</h3><p>Use a simple case code instead of a person's name.</p></div></div>
+<div class="field-grid">
+<label>Case reference<input id="case-ref" type="text" readonly></label>
+<label>Visit date<input id="visit-date" type="date" required></label>
+<label>Age group<select id="age-band"><option value="">Not recorded</option><option>Under 5</option><option>5–14</option><option>15–24</option><option>25–49</option><option>50+</option></select></label>
+<label>Community / ward (optional)<input id="community" type="text" maxlength="60" placeholder="e.g. community or ward"></label>
+</div>
+</div>
+<div class="form-section">
+<div class="form-section-title"><span>02</span><div><h3>Freshwater exposure checklist</h3><p>Ask about skin contact with freshwater, not simply drinking water.</p></div></div>
+<fieldset class="check-question"><legend>Has the person had skin contact with freshwater such as a river, stream, pond, lake or irrigation water?</legend><div class="choices">
+<label class="choice"><input type="radio" name="water" value="yes" required><span>Yes</span></label>
+<label class="choice"><input type="radio" name="water" value="no"><span>No</span></label>
+<label class="choice"><input type="radio" name="water" value="unsure"><span>Not sure</span></label>
+</div></fieldset>
+<div id="water-details" class="conditional-panel hidden">
+<fieldset class="check-question"><legend>Which water source? Tick all that apply.</legend><div class="tick-grid">
+<label class="tick-choice"><input type="checkbox" name="source" value="River"> River</label><label class="tick-choice"><input type="checkbox" name="source" value="Stream"> Stream</label><label class="tick-choice"><input type="checkbox" name="source" value="Pond"> Pond</label><label class="tick-choice"><input type="checkbox" name="source" value="Lake"> Lake</label><label class="tick-choice"><input type="checkbox" name="source" value="Irrigation canal"> Irrigation canal</label><label class="tick-choice"><input type="checkbox" name="source" value="Other freshwater"> Other freshwater</label>
+</div></fieldset>
+<fieldset class="check-question"><legend>Is this water source in an area known by local health authorities to have bilharzia transmission?</legend><div class="choices">
+<label class="choice"><input type="radio" name="area" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="area" value="no"><span>No</span></label><label class="choice"><input type="radio" name="area" value="unsure"><span>Not sure</span></label>
+</div><p class="small-note">If this is not known, choose “Not sure”. Do not guess based on the community name.</p></fieldset>
+</div>
+</div>
+<div class="form-section">
+<div class="form-section-title"><span>03</span><div><h3>Symptoms checklist</h3><p>Tick what the person reports. These signs can have causes other than bilharzia.</p></div></div>
+<div class="tick-grid symptom-grid">
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Blood in urine"> Blood in urine</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Blood in stool"> Blood in stool</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Abdominal pain"> Abdominal pain</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Diarrhoea"> Diarrhoea</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Other persistent concern"> Other persistent concern</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="No symptoms reported"> No symptoms reported</label>
+<label class="tick-choice"><input type="checkbox" name="symptom" value="Unsure / not discussed"> Unsure / not discussed</label>
+</div>
+<p class="small-note">If “No symptoms” is selected, the other symptom boxes will be cleared.</p>
+</div>
+<div class="form-section">
+<div class="form-section-title"><span>04</span><div><h3>Prevention conversation checklist</h3><p>Tick the topics discussed during this visit.</p></div></div>
+<div class="tick-grid">
+<label class="tick-choice"><input type="checkbox" name="prevention" value="Avoid potentially unsafe freshwater contact"> Avoid potentially unsafe freshwater contact</label>
+<label class="tick-choice"><input type="checkbox" name="prevention" value="Use safe water where available"> Use safe water where available</label>
+<label class="tick-choice"><input type="checkbox" name="prevention" value="Use toilets and safe sanitation"> Use toilets and safe sanitation</label>
+<label class="tick-choice"><input type="checkbox" name="prevention" value="Seek assessment at a health facility"> Seek assessment at a health facility</label>
+<label class="tick-choice"><input type="checkbox" name="prevention" value="Ask about authorised community programmes"> Ask about authorised community programmes</label>
+</div>
+</div>
+<div class="form-actions"><button class="btn btn-teal" type="submit">Review next step</button><button class="btn btn-light" type="reset" id="clear-screen">Clear checklist</button></div>
 </form>
-<aside class="result hidden" id="result" aria-live="polite"><div class="result-label">Your guidance</div><h3 id="result-title">Next step</h3><p id="result-text"></p><div class="alert" id="result-alert"></div><div class="result-actions"><button class="btn btn-light" type="button" id="share-btn">Share guidance</button></div></aside>
-</div></section>
+<aside id="screen-result" class="screen-result hidden" aria-live="polite"><div class="result-label">Screening guidance</div><h3 id="screen-title"></h3><p id="screen-copy"></p><div class="alert" id="screen-alert"></div><div class="result-actions"><button class="btn btn-teal" id="save-record" type="button">Save local record</button><button class="btn btn-light" id="print-referral" type="button">Print referral summary</button></div><p class="small-note">This is not a diagnosis or a laboratory result. A qualified health worker decides what assessment and testing are appropriate.</p></aside>
+</div>
+</section>
+<section class="section" id="follow-up">
+<div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Offline case register</div><h2>Referral &amp; follow-up tracker</h2><p>Review saved case codes and update their follow-up status on this device.</p></div></div>
+<div class="dashboard-stats"><article><span id="total-count">0</span><small>Saved records</small></article><article><span id="pending-count">0</span><small>Pending follow-up</small></article><article><span id="closed-count">0</span><small>Follow-up closed</small></article></div>
+<div class="panel records-panel"><div class="records-heading"><div><h3>Saved screening records</h3><p class="small-note">Records stay in this browser on this device. Clearing browser data may erase them.</p></div><button class="btn btn-light" id="export-records" type="button">Export CSV</button></div>
+<div id="empty-records" class="empty-records">No records saved yet. Complete the checklist above and choose “Save local record”.</div>
+<div class="table-wrap"><table id="records-table" class="records-table hidden"><thead><tr><th>Case code</th><th>Date</th><th>Next step</th><th>Follow-up</th></tr></thead><tbody id="records-body"></tbody></table></div>
+</div>
+</section>
+<div id="print-area" class="print-area hidden"></div>
 <section class="section"><div class="section-head"><div><h2>Everyday prevention</h2><p>Practical habits that help reduce exposure.</p></div></div><div class="steps">
 <article class="step"><h3>Avoid unsafe freshwater</h3><p>Avoid swimming, wading or bathing in freshwater that may be contaminated in affected areas.</p></article>
 <article class="step"><h3>Choose safer water</h3><p>Use safe water for drinking, bathing and household activities whenever available.</p></article>
@@ -45,6 +102,6 @@
 </div></section>
 <section class="section"><div class="alert red"><strong>Important health notice:</strong> Bilharzia Watch is an educational guide, not a diagnosis or treatment service. Do not start medicines based on this app. If you notice blood in urine or stool, or persistent symptoms, visit a health facility. Seek urgent care if you feel severely unwell or have heavy bleeding.</div></section>
 </main>
-<footer class="footer"><strong>Bilharzia Watch</strong> · Built for accessible community health education.<br>Health information sources: <a href="https://www.who.int/news-room/fact-sheets/detail/schistosomiasis" target="_blank" rel="noreferrer">WHO Schistosomiasis fact sheet (2026)</a> · <a href="https://espen.afro.who.int/sites/default/files/content/document/Nigeria%20NTD%20Master%20Plan%202023%20-%202027.pdf" target="_blank" rel="noreferrer">Nigeria NTD Master Plan (2023–2027)</a>.<br>© <span id="year"></span> Bilharzia Watch. General information only; not a substitute for professional medical care.
+<footer class="footer"><strong>Bilharzia Watch</strong> · Built for accessible community health education.<br>Health information sources: <a href="https://www.who.int/news-room/fact-sheets/detail/schistosomiasis" target="_blank" rel="noreferrer">WHO Schistosomiasis fact sheet (2026)</a> · <a href="https://chprbn.gov.ng/wp-content/uploads/2024/12/CHEW-Section-1-7-TEXT.pdf" target="_blank" rel="noreferrer">Nigeria National Standing Orders for CHEWs (2024)</a> · <a href="https://espen.afro.who.int/sites/default/files/content/document/Nigeria%20NTD%20Master%20Plan%202023%20-%202027.pdf" target="_blank" rel="noreferrer">Nigeria NTD Master Plan (2023–2027)</a>.<br>© <span id="year"></span> Bilharzia Watch. General information only; not a substitute for professional medical care.
 </footer></div><div id="toast" class="toast hidden" role="status"></div><script src="./app.js" defer></script>
 </body></html>
