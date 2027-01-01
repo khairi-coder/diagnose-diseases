@@ -13,6 +13,17 @@ const STORAGE_KEY = "bilharzia-watch-screening-v1";
 let currentAssessment = null;
 let records = loadRecords();
 
+document.querySelectorAll("[data-open-screening]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const screening = document.querySelector("#check");
+    screening.classList.remove("hidden");
+    history.replaceState(null, "", "#check");
+    screening.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+if (window.location.hash === "#check") document.querySelector("#check").classList.remove("hidden");
+
 function loadRecords() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
