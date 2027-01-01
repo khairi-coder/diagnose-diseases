@@ -1,208 +1,159 @@
-const form = document.querySelector("#screen-form");
-const waterDetails = document.querySelector("#water-details");
-const result = document.querySelector("#screen-result");
-const resultTitle = document.querySelector("#screen-title");
-const resultCopy = document.querySelector("#screen-copy");
-const resultAlert = document.querySelector("#screen-alert");
-const saveButton = document.querySelector("#save-record");
-const printButton = document.querySelector("#print-referral");
-const recordsBody = document.querySelector("#records-body");
-const recordsTable = document.querySelector("#records-table");
-const emptyRecords = document.querySelector("#empty-records");
-const STORAGE_KEY = "bilharzia-watch-screening-v1";
-let currentAssessment = null;
-let records = loadRecords();
+const translations = {
+  en: {
+    pageTitle: "Bilharzia Watch — Prevention and care guidance",
+    metaDescription: "Offline-friendly schistosomiasis prevention and care guidance for communities in Kano, Nigeria.",
+    homeLabel: "Bilharzia Watch home",
+    navLabel: "Main navigation",
+    navLearn: "Learn",
+    navPrevent: "Prevent",
+    navHelp: "Get help",
+    languageLabel: "Language",
+    chooseLanguage: "Choose language",
+    offlineStatus: "Works offline",
+    offlineUnavailable: "Offline mode unavailable",
+    brandSubtitle: "COMMUNITY HEALTH GUIDE",
+    heroEyebrow: "Freshwater awareness · Practical prevention · Care guidance",
+    heroTitle: "Know how to protect yourself from bilharzia.",
+    heroText: "Bilharzia Watch shares clear information about schistosomiasis, ways to reduce freshwater exposure, and how to ask a health worker about care.",
+    heroPrevent: "Explore prevention",
+    heroCare: "When to seek help",
+    prototypeNote: "An educational prototype for communities in Kano. It does not diagnose infection or identify unsafe water sites.",
+    factsEyebrow: "Start with the facts",
+    factsTitle: "What is bilharzia?",
+    factsIntro: "Bilharzia, also called schistosomiasis, is an infection caused by parasitic worms.",
+    spreadTitle: "How it spreads",
+    spreadText: "In some affected areas, parasites in freshwater can enter the body through skin during contact with contaminated rivers, streams, ponds, lakes or irrigation water. Drinking water is not the main route of infection.",
+    symptomsTitle: "Symptoms can vary",
+    symptomsText: "Some people may have no early symptoms. Blood in urine or stool, abdominal pain, diarrhoea or other persistent concerns should be discussed with a qualified health worker.",
+    testingTitle: "Testing is important",
+    testingText: "Symptoms alone cannot confirm or rule out schistosomiasis. A health professional can assess the situation and advise whether testing is appropriate.",
+    preventionEyebrow: "Reduce exposure where possible",
+    preventionTitle: "Everyday prevention",
+    preventionIntro: "Access to safe water and sanitation matters. Follow current advice from local health authorities.",
+    prevent1Title: "Be cautious around freshwater",
+    prevent1Text: "In areas where transmission is known or suspected, avoid swimming, wading or bathing in freshwater when a safer option is available.",
+    prevent2Title: "Use safer water when available",
+    prevent2Text: "Follow local guidance on safe water for bathing and household use. This app cannot tell whether a particular river, pond or water source is safe.",
+    prevent3Title: "Support safe sanitation",
+    prevent3Text: "Use toilets and sanitation facilities where available, and follow community guidance to help keep freshwater sources free from contamination.",
+    prevent4Title: "Follow health-program advice",
+    prevent4Text: "Ask a health worker about local prevention, testing and authorised treatment programmes. Do not take medicine based on this app.",
+    careEyebrow: "A practical next step",
+    careTitle: "Not sure what to do? Talk to a health worker.",
+    careText1: "If you have had skin contact with freshwater in an area where schistosomiasis may occur, ask a qualified health worker whether assessment or testing is appropriate—even if you feel well.",
+    careText2: "If you notice blood in urine or stool, or have persistent symptoms, contact a health facility. Seek urgent care if you feel severely unwell or have heavy bleeding.",
+    prepareLabel: "Prepare for a health visit",
+    prepareTitle: "What to tell the health worker",
+    prepare1: "When and where freshwater contact happened, if known.",
+    prepare2: "Any symptoms and when they began.",
+    prepare3: "Any previous testing or schistosomiasis treatment.",
+    findCareLabel: "Finding care:",
+    findCareText: "Ask a nearby health facility or community health worker where schistosomiasis assessment is available. This demo does not have a verified clinic directory.",
+    localEyebrow: "Local context",
+    localTitle: "Designed with Kano in mind",
+    localText: "A published study documented schistosomiasis in Hausa communities in Kano State. Study findings describe the communities and period examined; they are not a current risk map for every part of Kano. Ask local health authorities for up-to-date, area-specific advice.",
+    readStudy: "Read Dawaki et al. (2016)",
+    noticeLabel: "Important health notice",
+    noticeLead: "Important:",
+    noticeText: "Bilharzia Watch is for general education only. It cannot diagnose or rule out infection, recommend medicines, or replace advice from a qualified health professional.",
+    footerIntro: "Community health education prototype.",
+    sourceLabel: "Sources:",
+    footerDisclaimer: "Health guidance should be reviewed with local health professionals. This app does not collect or save personal health information."
+  },
+  ha: {
+    pageTitle: "Bilharzia Watch — Kariyar lafiya da neman taimako",
+    metaDescription: "Bayani kan kariya daga schistosomiasis da neman taimakon lafiya, wanda ke aiki ba tare da intanet ba, ga al'ummomin Kano, Najeriya.",
+    homeLabel: "Shafin farko na Bilharzia Watch",
+    navLabel: "Babban menu",
+    navLearn: "Koyi",
+    navPrevent: "Kariya",
+    navHelp: "Neman taimako",
+    languageLabel: "Harshe",
+    chooseLanguage: "Zaɓi harshe",
+    offlineStatus: "Yana aiki ba tare da intanet ba",
+    offlineUnavailable: "Yanayin rashin intanet bai samu ba",
+    brandSubtitle: "BAYANIN LAFIYAR AL'UMMA",
+    heroEyebrow: "Sanin haɗarin ruwa · Hanyoyin kariya · Neman taimakon lafiya",
+    heroTitle: "Ku san yadda za ku kare kanku daga bilharziasis.",
+    heroText: "Bilharzia Watch na bayar da bayani mai sauƙi game da schistosomiasis, hanyoyin rage taɓa ruwan da ka iya ɗauke da cutar, da yadda za a nemi shawarar ma'aikacin lafiya.",
+    heroPrevent: "Duba hanyoyin kariya",
+    heroCare: "Yaushe za a nemi taimako?",
+    prototypeNote: "Wannan manhaja ce ta ilimantarwa da aka tsara tare da al'ummomin Kano a zuciya. Ba ta gano cuta ko nuna wuraren ruwan da ba su da aminci.",
+    factsEyebrow: "Mu fara da muhimman bayanai",
+    factsTitle: "Mene ne bilharziasis?",
+    factsIntro: "Bilharziasis, wadda ake kira schistosomiasis, cuta ce da wasu ƙananan tsutsotsi masu haddasa cuta ke jawo wa.",
+    spreadTitle: "Yadda take yaɗuwa",
+    spreadText: "A wasu wuraren da cutar ke yaɗuwa, ƙwayoyin cutar da ke cikin ruwa na iya shiga jiki ta fata idan mutum ya taɓa ko ya shiga gurɓatattun koguna, rafuka, tafkuna ko magudanan ban-ruwa. Shan ruwa ba ita ce babbar hanyar kamuwa da cutar ba.",
+    symptomsTitle: "Alamomi na iya bambanta",
+    symptomsText: "Wasu mutane ba sa samun alamomi da wuri. Ya kamata a gaya wa ƙwararren ma'aikacin lafiya idan akwai jini a fitsari ko bayan gida, ciwon ciki, gudawa ko wata matsala da ke ci gaba.",
+    testingTitle: "Gwaji yana da muhimmanci",
+    testingText: "Alamomi kaɗai ba za su tabbatar ko kawar da yiwuwar schistosomiasis ba. Ma'aikacin lafiya mai cancanta zai tantance halin da ake ciki kuma ya ba da shawarar ko gwaji ya dace.",
+    preventionEyebrow: "Rage taɓa ruwa inda zai yiwu",
+    preventionTitle: "Hanyoyin kariya na yau da kullum",
+    preventionIntro: "Samun ruwa mai aminci da tsaftar muhalli na da muhimmanci. Ku bi shawarwarin hukumomin lafiya na yankinku.",
+    prevent1Title: "Ku yi hattara da ruwan kogi da tafkuna",
+    prevent1Text: "A wuraren da aka san cutar tana yaɗuwa ko ake zargin haka, ku guji yin iyo, shiga ruwa ko yin wanka a koguna, rafuka da tafkuna idan akwai zaɓi mafi aminci.",
+    prevent2Title: "Ku yi amfani da ruwa mafi aminci idan akwai",
+    prevent2Text: "Ku bi shawarwarin yankinku game da ruwan wanka da na amfani a gida. Wannan manhaja ba za ta iya tabbatar da cewa wani kogi, tafki ko wurin samun ruwa yana da aminci ba.",
+    prevent3Title: "Ku taimaka wajen tsaftar muhalli",
+    prevent3Text: "Ku yi amfani da bandaki da wuraren tsafta idan akwai, kuma ku bi shawarwarin al'umma domin taimakawa wajen hana gurɓatar ruwan ƙasa.",
+    prevent4Title: "Ku bi shawarwarin shirye-shiryen lafiya",
+    prevent4Text: "Ku tambayi ma'aikacin lafiya game da kariya, gwaji da shirye-shiryen jiyya da hukumomi suka amince da su. Kada ku sha magani bisa shawarar wannan manhaja.",
+    careEyebrow: "Mataki na gaba",
+    careTitle: "Ba ku da tabbacin abin da za ku yi? Ku tuntubi ma'aikacin lafiya.",
+    careText1: "Idan fatar jikinku ta taɓa ruwa a yankin da ake iya samun schistosomiasis, ku tambayi ƙwararren ma'aikacin lafiya ko ya dace a tantance ku ko a yi muku gwaji—ko da kuna jin daɗi.",
+    careText2: "Idan kun ga jini a fitsari ko bayan gida, ko kuna da alamomin da ke ci gaba, ku tuntubi cibiyar lafiya. Ku nemi kulawar gaggawa idan kuna jin rashin lafiya sosai ko kuna zubar da jini mai yawa.",
+    prepareLabel: "Shirya ziyarar cibiyar lafiya",
+    prepareTitle: "Abubuwan da za ku gaya wa ma'aikacin lafiya",
+    prepare1: "Lokaci da wurin da kuka taɓa ruwa, idan kun sani.",
+    prepare2: "Alamomin da kuke ji da lokacin da suka fara.",
+    prepare3: "Ko an taɓa gwada ku ko yi muku maganin schistosomiasis a baya.",
+    findCareLabel: "Neman kulawa:",
+    findCareText: "Ku tambayi cibiyar lafiya mafi kusa ko ma'aikacin lafiya na al'umma inda ake yin bincike kan schistosomiasis. Wannan samfurin manhaja ba shi da ingantaccen jerin cibiyoyin lafiya.",
+    localEyebrow: "Bayanin yankin",
+    localTitle: "An tsara manhajar tare da la'akari da Kano",
+    localText: "Wani bincike da aka wallafa ya gano schistosomiasis a wasu al'ummomin Hausawa a Jihar Kano. Sakamakon binciken ya shafi al'ummomi da lokacin da aka gudanar da shi; ba taswirar haɗari ta yanzu ba ce ga dukkan sassan Kano. Ku tambayi hukumomin lafiya na yankinku don samun shawarwari na yanzu da suka dace da yankin.",
+    readStudy: "Karanta binciken Dawaki da abokan aikinsa (2016)",
+    noticeLabel: "Muhimmin bayanin lafiya",
+    noticeLead: "Muhimmi:",
+    noticeText: "Bilharzia Watch don ilimantarwa ne kawai. Ba ta gano ko kawar da yiwuwar cuta, ba ta ba da shawarar magani, kuma ba ta maye gurbin shawarar ƙwararren ma'aikacin lafiya.",
+    footerIntro: "Samfurin manhajar ilimantar da al'umma kan lafiya.",
+    sourceLabel: "Madogara:",
+    footerDisclaimer: "Ya kamata ƙwararrun ma'aikatan lafiya na yankin su duba bayanan kafin amfani. Wannan manhaja ba ta tattarawa ko adana bayanan lafiyar mutum."
+  }
+};
 
-function loadRecords() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+const languageSelect = document.querySelector("#language-select");
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  const selectedLanguage = translations[language] ? language : "en";
+  const copy = translations[selectedLanguage];
+  currentLanguage = selectedLanguage;
+  document.documentElement.lang = selectedLanguage;
+  document.title = copy.pageTitle;
+  document.querySelector('meta[name="description"]').content = copy.metaDescription;
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = copy[element.dataset.i18n];
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", copy[element.dataset.i18nAriaLabel]);
+  });
+  languageSelect.setAttribute("aria-label", copy.chooseLanguage);
+  languageSelect.value = selectedLanguage;
 }
-function persistRecords() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    return true;
-  } catch {
-    notify("Could not save. Check available browser storage.");
-    return false;
-  }
-}
-function notify(message) {
-  const toast = document.querySelector("#toast");
-  toast.textContent = message;
-  toast.classList.remove("hidden");
-  window.setTimeout(() => toast.classList.add("hidden"), 2600);
-}
-function selected(name) {
-  return form.querySelector(`input[name="${name}"]:checked`)?.value || "";
-}
-function checkedValues(name) {
-  return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((item) => item.value);
-}
-function newCaseCode() {
-  return "BW-" + Date.now().toString().slice(-7);
-}
-function setNewVisit() {
-  document.querySelector("#case-ref").value = newCaseCode();
-  document.querySelector("#visit-date").value = new Date().toISOString().slice(0, 10);
-}
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
-}
-function renderRecords() {
-  emptyRecords.classList.toggle("hidden", records.length > 0);
-  recordsTable.classList.toggle("hidden", records.length === 0);
-  recordsBody.innerHTML = records.slice().reverse().map((item) => `
-    <tr>
-      <td><strong>${escapeHtml(item.code)}</strong><small>${escapeHtml(item.community || "Community not recorded")}</small></td>
-      <td>${escapeHtml(item.date)}</td>
-      <td>${escapeHtml(item.outcome)}</td>
-      <td><select class="status-select" data-code="${escapeHtml(item.code)}" aria-label="Follow-up status for ${escapeHtml(item.code)}">
-        <option ${item.status === "Pending" ? "selected" : ""}>Pending</option>
-        <option ${item.status === "Clinic visit reported" ? "selected" : ""}>Clinic visit reported</option>
-        <option ${item.status === "Testing reported" ? "selected" : ""}>Testing reported</option>
-        <option ${item.status === "Closed" ? "selected" : ""}>Closed</option>
-      </select></td>
-    </tr>`).join("");
-}
-function getAssessment() {
-  const water = selected("water");
-  const area = water === "yes" ? selected("area") : "not applicable";
-  const symptoms = checkedValues("symptom");
-  const sources = checkedValues("source");
-  const symptomFlag = symptoms.some((item) => ["Blood in urine", "Blood in stool", "Abdominal pain", "Diarrhoea", "Other persistent concern"].includes(item));
-  let outcome, guidance, alert;
-  if (symptomFlag) {
-    outcome = "Health facility assessment advised";
-    guidance = "Arrange assessment by a qualified health worker. Report the symptoms and any freshwater contact. The health facility can decide whether urine or stool testing, or another assessment, is appropriate.";
-    alert = "Symptoms alone do not confirm bilharzia. Do not start treatment based on this checklist. Seek urgent care if the person is severely unwell or has heavy bleeding.";
-  } else if (water === "yes" && area === "yes") {
-    outcome = "Discuss exposure and testing";
-    guidance = "Freshwater skin contact was reported in an area identified as having transmission. Refer the person to a qualified health worker or authorised local programme for advice on assessment and testing, even if no symptoms were reported.";
-    alert = "This is an exposure-based next step, not a diagnosis. Avoid further contact with potentially unsafe freshwater.";
-  } else if (water === "yes" && area === "unsure") {
-    outcome = "Clarify local exposure risk";
-    guidance = "Freshwater contact was reported, but local transmission status is unknown. Ask the local health team to clarify the water source risk and whether assessment is recommended.";
-    alert = "Do not guess the local risk or label the person infected. Avoid further contact with water that may be unsafe.";
-  } else if (water === "unsure") {
-    outcome = "Clarify exposure history";
-    guidance = "The exposure history is uncertain. Clarify whether skin contact with freshwater occurred and ask a health worker for advice if exposure may have happened in an affected area.";
-    alert = "The checklist cannot establish exposure from an unsure answer.";
-  } else {
-    outcome = "Prevention guidance";
-    guidance = "No recent freshwater skin contact was reported. Share the prevention guidance and advise the person to seek health advice if symptoms develop or another concern arises.";
-    alert = "This checklist cannot rule out infection or other causes of symptoms.";
-  }
-  if (symptoms.includes("Unsure / not discussed")) {
-    guidance += " Symptoms were not fully established; complete the discussion with a qualified health worker if there is any concern.";
-  }
-  return {
-    code: document.querySelector("#case-ref").value,
-    date: document.querySelector("#visit-date").value,
-    ageBand: document.querySelector("#age-band").value,
-    community: document.querySelector("#community").value.trim(),
-    water, area, sources, symptoms, outcome, guidance, alert
-  };
-}
-function showAssessment(assessment) {
-  currentAssessment = assessment;
-  resultTitle.textContent = assessment.outcome;
-  resultCopy.textContent = assessment.guidance;
-  resultAlert.textContent = assessment.alert;
-  resultAlert.classList.toggle("red", assessment.symptoms.some((item) => item === "Blood in urine" || item === "Blood in stool"));
-  result.classList.remove("hidden");
-  result.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-function printSummary() {
-  if (!currentAssessment) return;
-  const item = currentAssessment;
-  const printArea = document.querySelector("#print-area");
-  printArea.innerHTML = `
-    <h1>Bilharzia Watch — Referral Summary</h1>
-    <p><strong>Case reference:</strong> ${escapeHtml(item.code)}</p>
-    <p><strong>Visit date:</strong> ${escapeHtml(item.date)}</p>
-    <p><strong>Age group:</strong> ${escapeHtml(item.ageBand || "Not recorded")}</p>
-    <p><strong>Community / ward:</strong> ${escapeHtml(item.community || "Not recorded")}</p>
-    <hr><h2>Screening notes</h2>
-    <p><strong>Freshwater skin contact:</strong> ${escapeHtml(item.water)}</p>
-    <p><strong>Local transmission status:</strong> ${escapeHtml(item.area)}</p>
-    <p><strong>Water source:</strong> ${escapeHtml(item.sources.join(", ") || "Not recorded")}</p>
-    <p><strong>Reported signs / symptoms:</strong> ${escapeHtml(item.symptoms.join(", ") || "Not recorded")}</p>
-    <h2>Suggested next step</h2><p><strong>${escapeHtml(item.outcome)}</strong></p><p>${escapeHtml(item.guidance)}</p>
-    <p><strong>Important:</strong> This summary is not a diagnosis or laboratory result. Assessment and testing decisions belong to a qualified health worker.</p>
-    <p class="print-foot">Generated by Bilharzia Watch · Offline community health support tool</p>`;
-  printArea.classList.remove("hidden");
-  window.print();
-  printArea.classList.add("hidden");
-}
-form.addEventListener("change", (event) => {
-  if (event.target.name === "water") {
-    const showDetails = selected("water") === "yes";
-    waterDetails.classList.toggle("hidden", !showDetails);
-    if (!showDetails) {
-      form.querySelectorAll('input[name="area"], input[name="source"]').forEach((input) => {
-        input.checked = false;
-      });
-    }
-  }
-  if (event.target.name === "symptom" && event.target.value === "No symptoms reported" && event.target.checked) {
-    form.querySelectorAll('input[name="symptom"]').forEach((input) => {
-      if (input.value !== "No symptoms reported") input.checked = false;
-    });
-  } else if (event.target.name === "symptom" && event.target.value !== "No symptoms reported" && event.target.checked) {
-    form.querySelector('input[name="symptom"][value="No symptoms reported"]').checked = false;
-  }
-});
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const water = selected("water");
-  if (water === "yes" && !selected("area")) {
-    notify("Please complete the local transmission question, or choose “Not sure”.");
-    waterDetails.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  showAssessment(getAssessment());
-});
-form.addEventListener("reset", () => {
-  window.setTimeout(() => {
-    waterDetails.classList.add("hidden");
-    result.classList.add("hidden");
-    currentAssessment = null;
-    setNewVisit();
-  }, 0);
-});
-saveButton.addEventListener("click", () => {
-  if (!currentAssessment) return;
-  if (records.some((item) => item.code === currentAssessment.code)) {
-    notify("This case has already been saved.");
-    return;
-  }
-  records.push({ ...currentAssessment, status: currentAssessment.outcome === "Prevention guidance" ? "Closed" : "Pending" });
-  if (persistRecords()) {
-    renderRecords();
-    notify("Screening record saved on this device.");
-    setNewVisit();
-  }
-});
-printButton.addEventListener("click", printSummary);
-recordsBody.addEventListener("change", (event) => {
-  if (!event.target.matches(".status-select")) return;
-  const item = records.find((record) => record.code === event.target.dataset.code);
-  if (!item) return;
-  item.status = event.target.value;
-  if (persistRecords()) renderRecords();
-});
-document.querySelector("#year").textContent = new Date().getFullYear();
-setNewVisit();
-renderRecords();
+
+languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
+setLanguage(navigator.language?.toLowerCase().startsWith("ha") ? "ha" : "en");
+document.querySelector("#year").textContent = String(new Date().getFullYear());
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => notify("Offline mode could not be enabled on this visit."));
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      const status = document.querySelector(".status");
+      status.textContent = translations[currentLanguage].offlineUnavailable;
+      status.classList.add("status-warning");
+    });
   });
 }

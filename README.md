@@ -1,20 +1,17 @@
 # Bilharzia Watch
 
-**An offline-first bilharzia (schistosomiasis) awareness and exposure-guidance web app.**
+**An offline-friendly schistosomiasis prevention and care-guidance web app in English and Hausa.**
 
-Bilharzia Watch helps people understand freshwater exposure, recognise symptoms that deserve medical attention, learn prevention habits, and prepare to speak with a health worker. It is an educational tool — **not a medical device and not a diagnostic system**.
-
-## Why it matters
-
-Schistosomiasis is transmitted when skin comes into contact with freshwater containing infective parasite larvae. Nigeria's Neglected Tropical Diseases Master Plan 2023–2027 includes schistosomiasis mapping and treatment activities. The World Health Organization's 2026 fact sheet describes symptoms, testing and prevention.
+Bilharzia Watch shares practical information about freshwater exposure, prevention, and when to ask a qualified health worker about assessment. It is an educational prototype with Kano State in mind—not a diagnostic system or a live water-safety service.
 
 ## Features
 
-- Offline-capable app shell using a service worker and local asset cache.
-- Exposure and symptom awareness flow with clear next-step guidance.
-- Prevention information and simple explanations.
-- Mobile-first, accessible layout.
-- No account, location tracking, or personal health data sent to a server.
+- English and Hausa language switch; the app uses Hausa automatically when the browser's preferred language is Hausa, otherwise English.
+- Prevention guidance and clear explanations of schistosomiasis transmission.
+- Non-diagnostic advice on when to seek assessment and what information to share with a health worker.
+- Kano context linked to a published study, with a note that historical study results are not a current risk map.
+- Mobile-friendly layout and an offline-capable app shell.
+- No account, location tracking, or collection or storage of personal health information.
 
 ## Run locally
 
@@ -24,24 +21,26 @@ This is a static web app. Open it through a local web server (service workers re
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://localhost:8000`. After the first successful visit, the app shell and both language versions can load offline. Test this by reopening the app in airplane mode.
 
-## Offline behaviour
+## Hausa translation review
 
-On the first visit while online, the service worker caches the app files. After that successful cache, the app shell and guidance can load without an internet connection. The first visit requires internet; offline availability should be tested after the app has loaded once.
+The Hausa copy is an initial prototype translation. Before community use, have a fluent Hausa speaker and a local health professional review the wording for clarity, dialect, and medical accuracy. Keep the health guidance aligned with current local public-health advice.
 
-## Medical safety
+## Medical safety and data limits
 
-- The checker does not calculate a probability or diagnose infection.
-- Symptoms such as blood in urine or stool should be assessed by a qualified health worker.
-- Diagnosis requires appropriate clinical assessment and laboratory testing; the app cannot perform either.
-- The app does not recommend medicines or dosages. Follow guidance from a qualified health professional or an authorised public-health programme.
+- The app does not diagnose or rule out infection, calculate risk, or recommend medicines or dosages.
+- Symptoms can have other causes; a qualified health worker decides whether assessment or testing is appropriate.
+- No local clinic directory or water-site risk map is included because those need current, verified local data.
+- Prevention guidance should be reviewed with local health professionals and adapted for the community.
+- Historical prevalence findings are specific to the populations and locations studied; they should not be presented as current rates for all of Kano.
 
 ## Sources
 
-- World Health Organization, **Schistosomiasis fact sheet**, 23 February 2026: https://www.who.int/news-room/fact-sheets/detail/schistosomiasis
-- Federal Ministry of Health, Nigeria, **Nigeria Master Plan for Neglected Tropical Diseases 2023–2027**: https://espen.afro.who.int/sites/default/files/content/document/Nigeria%20NTD%20Master%20Plan%202023%20-%202027.pdf
+- World Health Organization, [Schistosomiasis fact sheet](https://www.who.int/news-room/fact-sheets/detail/schistosomiasis).
+- Dawaki et al. (2016), [Prevalence and risk factors of schistosomiasis among Hausa communities in Kano State, Nigeria](https://doi.org/10.1590/s1678-9946201658054).
+- Ezeh et al. (2019), [Urinary schistosomiasis in Nigeria: A 50 year review of prevalence, distribution and disease burden](https://doi.org/10.1051/parasite/2019020).
 
 ## Built with
 
-HTML, CSS, and vanilla JavaScript. No paid API or backend is required for the core experience.
+HTML, CSS, and vanilla JavaScript. No backend or paid API is required.
