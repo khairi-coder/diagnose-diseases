@@ -5,14 +5,14 @@
 </head>
 <body>
 <div class="shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Bilharzia Watch home"><div class="brand-mark" aria-hidden="true">⌁</div><div>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></div></a><nav class="top-nav" aria-label="Main navigation"><a href="#check">Screening</a><a href="#follow-up">Records</a></nav><div class="status">Offline-first</div></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Bilharzia Watch home"><div class="brand-mark" aria-hidden="true">⌁</div><div>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></div></a><nav class="top-nav" aria-label="Main navigation"><a href="#follow-up">Records</a></nav><div class="status">Offline-first</div></header>
 <main>
-<section class="hero" id="home"><div class="eyebrow">Offline-first community health support</div><h1>Screen. Refer.<br>Follow up.</h1><p>Bilharzia Watch helps community health workers organise freshwater exposure and symptom conversations, share prevention guidance, and support referral follow-up — even without an internet connection after the first visit.</p><div class="hero-actions"><a class="btn btn-primary" href="#check">Start a screening <span aria-hidden="true">→</span></a></div><div class="hero-flow" aria-label="How Bilharzia Watch works"><span>01 <b>Screen</b></span><i></i><span>02 <b>Refer</b></span><i></i><span>03 <b>Follow up</b></span></div></section>
+<section class="hero" id="home"><div class="eyebrow">Offline-first community health support</div><h1>Screen. Refer.<br>Follow up.</h1><p>Bilharzia Watch helps community health workers organise freshwater exposure and symptom conversations, share prevention guidance, and support referral follow-up — even without an internet connection after the first visit.</p><div class="hero-actions"><a class="btn btn-primary" href="#check" data-open-screening>Start screening <span aria-hidden="true">→</span></a></div><div class="hero-flow" aria-label="How Bilharzia Watch works"><span>01 <b>Screen</b></span><i></i><span>02 <b>Refer</b></span><i></i><span>03 <b>Follow up</b></span></div></section>
 
 
-<section class="section" id="check">
-<div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Core tool · Community health workflow</div><h2>Screen, assess &amp; refer</h2><p>A structured checklist to support a conversation and help organise referral. It does not diagnose bilharzia.</p></div></div>
-<div class="workflow-banner"><strong>For community health education and referral support</strong><span>Do not enter names, phone numbers or other identifying details. This prototype keeps records on this device only.</span></div>
+<section class="section screening-view hidden" id="check" aria-labelledby="screening-heading">
+<div class="screening-topline"><a class="back-home" href="#home">← Back to home</a><span class="screening-tag">COMMUNITY HEALTH WORKFLOW</span></div><div class="screening-intro"><div><div class="eyebrow" style="color:var(--teal)">SCREENING TOOL</div><h2 id="screening-heading">New screening record</h2><p>Complete the short conversation below. Your answers guide the next step; they do not diagnose bilharzia.</p></div><div class="screening-step"><span>01—03</span><small>Visit · Exposure · Symptoms</small></div></div>
+<div class="workflow-banner"><strong>Privacy first</strong><span>Use a case code only. Do not enter names, phone numbers or other identifying details. Records stay on this device.</span></div>
 <div class="panel screening-panel">
 <form id="screen-form">
 <div class="form-section">
@@ -25,7 +25,7 @@
 </div>
 </div>
 <div class="form-section">
-<div class="form-section-title"><span>02</span><div><h3>Freshwater exposure checklist</h3><p>Ask about skin contact with freshwater, not simply drinking water.</p></div></div>
+<div class="form-section-title"><span>02</span><div><h3>Freshwater exposure</h3><p>Ask about skin contact with freshwater — not simply drinking water.</p></div></div>
 <fieldset class="check-question"><legend>Has the person had skin contact with freshwater such as a river, stream, pond, lake or irrigation water?</legend><div class="choices">
 <label class="choice"><input type="radio" name="water" value="yes" required><span>Yes</span></label>
 <label class="choice"><input type="radio" name="water" value="no"><span>No</span></label>
@@ -41,7 +41,7 @@
 </div>
 </div>
 <div class="form-section">
-<div class="form-section-title"><span>03</span><div><h3>Symptoms checklist</h3><p>Tick what the person reports. These signs can have causes other than bilharzia.</p></div></div>
+<div class="form-section-title"><span>03</span><div><h3>Reported symptoms</h3><p>Tick what the person reports. These symptoms can have other causes.</p></div></div>
 <div class="tick-grid symptom-grid">
 <label class="tick-choice"><input type="checkbox" name="symptom" value="Blood in urine"> Blood in urine</label>
 <label class="tick-choice"><input type="checkbox" name="symptom" value="Blood in stool"> Blood in stool</label>
@@ -53,7 +53,7 @@
 </div>
 <p class="small-note">If “No symptoms” is selected, the other symptom boxes will be cleared.</p>
 </div>
-<div class="form-actions"><button class="btn btn-teal" type="submit">Review next step</button><button class="btn btn-light" type="reset" id="clear-screen">Clear checklist</button></div>
+<div class="form-actions"><button class="btn btn-teal btn-submit" type="submit">Review next step <span aria-hidden="true">→</span></button><button class="btn btn-light" type="reset" id="clear-screen">Clear answers</button></div>
 </form>
 <aside id="screen-result" class="screen-result hidden" aria-live="polite"><div class="result-label">Screening guidance</div><h3 id="screen-title"></h3><p id="screen-copy"></p><div class="alert" id="screen-alert"></div><div class="result-actions"><button class="btn btn-teal" id="save-record" type="button">Save local record</button><button class="btn btn-light" id="print-referral" type="button">Print referral summary</button></div><p class="small-note">This is not a diagnosis or a laboratory result. A qualified health worker decides what assessment and testing are appropriate.</p></aside>
 </div>
