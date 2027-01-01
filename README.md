@@ -8,8 +8,7 @@
 | **Target users** | Community members, community health workers and public-health outreach teams |
 | **Languages** | English and Hausa |
 | **Platform** | Mobile-first static web app |
-| **Online requirement** | Core pages work offline after one successful visit |
-| **Status** | Functional hackathon prototype |
+| **Online requirement** | Core pages work offline|
 
 **Live app:** https://khairi-coder.github.io/diagnose-diseases/
 
@@ -194,17 +193,9 @@ Each push to `main` uploads the static files and deploys them through GitHub Pag
 - Dawaki et al. (2016), **Prevalence and risk factors of schistosomiasis among Hausa communities in Kano State, Nigeria**: https://doi.org/10.1590/s1678-9946201658054
 - Ezeh et al. (2019), **Urinary schistosomiasis in Nigeria: A 50 year review of prevalence, distribution and disease burden**: https://doi.org/10.1051/parasite/2019020
 
-Before a real pilot, local public-health staff and a Hausa-language reviewer should verify the terminology, study claims and care instructions.
+Before a real pilot, local public-health staff and a Hausa-language reviewer should verify the terminology, study claims and care instructions. 
 
-## Hackathon strengths
-
-- **Health impact:** turns a general prevention message into action tailored to a person's water activity.
-- **Evidence and feasibility:** uses published Kano and Nigeria sources and keeps clinical claims clearly limited.
-- **Originality:** combines education, field priority, referral handoff and offline follow-up in one low-bandwidth workflow.
-- **Execution:** includes working English/Hausa pages, a triage calculator, printable referral page and CSV export.
-- **Communication:** the demo has one clear journey from exposure education to referral and follow-up.
-
-## Next steps after the hackathon
+## Next step
 
 1. Review triage rules with schistosomiasis clinicians and Kano public-health teams.
 2. Verify sample treatment, test and referral pathways with the local health system.
