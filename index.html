@@ -17,12 +17,17 @@
         <span class="brand-mark" aria-hidden="true">⌁</span>
         <span>Bilharzia Watch<small data-i18n="brandSubtitle">COMMUNITY HEALTH GUIDE</small></span>
       </a>
-      <nav aria-label="Main navigation" data-i18n-aria-label="navLabel">
-        <a href="./activity.html" data-i18n="navCoach">Activity advice</a>
-        <a href="#triage" data-i18n="navTriage">Risk triage</a>
-        <a href="#referral" data-i18n="navReferral">Referral slip</a>
-        <a href="#followup" data-i18n="navFollowup">Follow-up</a>
-        <a href="#care" data-i18n="navHelp">Get help</a>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-aria-label="navLabel">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <details class="nav-menu">
+          <summary data-i18n="navTools">Tools</summary>
+          <div class="nav-menu-panel">
+            <a href="./activity.html" data-i18n="navCoach">Activity advice</a>
+            <a href="./triage.html" data-i18n="navTriage">Risk triage</a>
+            <a href="./referral.html" data-i18n="navReferral">Referral slip</a>
+            <a href="./followup.html" data-i18n="navFollowup">Follow-up</a>
+          </div>
+        </details>
       </nav>
       <label class="language-control">
         <span data-i18n="languageLabel">Language</span>
@@ -31,7 +36,6 @@
           <option value="ha">Hausa</option>
         </select>
       </label>
-      <span class="status" data-i18n="offlineStatus">Works offline</span>
     </header>
 
     <main id="home">
@@ -101,67 +105,17 @@
         </div>
       </section>
 
-      <section class="section tool-section" id="triage" aria-labelledby="triage-title">
+      <section class="section tools-section" id="tools" aria-labelledby="tools-title">
         <div class="section-heading">
-          <div class="eyebrow eyebrow-dark" data-i18n="triageEyebrow">Field screening support</div>
-          <h2 id="triage-title" data-i18n="triageTitle">Risk triage engine</h2>
-          <p data-i18n="triageIntro">This produces an educational priority, not a diagnosis. A qualified health worker makes all testing and treatment decisions.</p>
+          <div class="eyebrow eyebrow-dark" data-i18n="toolsEyebrow">Community screening tools</div>
+          <h2 id="tools-title" data-i18n="toolsTitle">Choose a practical tool</h2>
+          <p data-i18n="toolsIntro">Each tool has its own page so the result is easier to use and show during a field visit.</p>
         </div>
-        <form id="triage-form" class="tool-panel">
-          <div class="field-grid">
-            <label><span data-i18n="triageId">Case or patient ID</span><input id="triage-id" type="text" maxlength="40" autocomplete="off" required></label>
-            <label><span data-i18n="triageAge">Age in years</span><input id="triage-age" type="number" min="1" max="120" required></label>
-            <label><span data-i18n="triageVillage">Village proximity to dam or river</span><select id="triage-proximity" required><option value="" data-i18n="chooseOption">Choose</option><option value="high" data-i18n="proximityHigh">Direct or frequent</option><option value="medium" data-i18n="proximityMedium">Nearby or occasional</option><option value="low" data-i18n="proximityLow">Far or unknown</option></select></label>
-            <label><span data-i18n="triageHabit">Main water-contact habit</span><select id="triage-habit" required><option value="" data-i18n="chooseOption">Choose</option><option value="frequent" data-i18n="habitFrequent">Farming, fishing or swimming regularly</option><option value="occasional" data-i18n="habitOccasional">Washing or occasional contact</option><option value="none" data-i18n="habitNone">No known freshwater contact</option></select></label>
-            <label><span data-i18n="triageSymptoms">Symptoms or warning signs</span><select id="triage-symptoms" required><option value="" data-i18n="chooseOption">Choose</option><option value="urgent" data-i18n="symptomsUrgent">Blood in urine/stool or severe concern</option><option value="possible" data-i18n="symptomsPossible">Pain, diarrhoea or other persistent concern</option><option value="none" data-i18n="symptomsNone">None reported or unknown</option></select></label>
-            <label><span data-i18n="triageTreatment">Past Praziquantel treatment</span><select id="triage-treatment" required><option value="" data-i18n="chooseOption">Choose</option><option value="recent" data-i18n="treatmentRecent">Within the last year</option><option value="old" data-i18n="treatmentOld">More than one year ago or unknown</option><option value="never" data-i18n="treatmentNever">Never / not sure</option></select></label>
-          </div>
-          <div class="tool-actions"><button class="button button-action" type="submit" data-i18n="triageCalculate">Calculate priority</button><button class="button button-muted" type="reset" data-i18n="clearAnswers">Clear</button></div>
-        </form>
-        <div id="triage-result" class="triage-result hidden" aria-live="polite">
-          <div><span data-i18n="priorityLabel">Priority</span><strong id="priority-level"></strong></div>
-          <p id="priority-reason"></p>
-          <p id="priority-test"></p>
-          <p class="safety-small" data-i18n="triageSafety">This priority does not confirm infection. The health worker decides whether to test and which test is appropriate.</p>
-          <button id="create-referral" class="button button-action" type="button" data-i18n="useReferral">Use for referral slip</button>
-        </div>
-      </section>
-
-      <section class="section tool-section" id="referral" aria-labelledby="referral-title">
-        <div class="section-heading">
-          <div class="eyebrow eyebrow-dark" data-i18n="referralEyebrow">Clinic connection</div>
-          <h2 id="referral-title" data-i18n="referralTitle">One-page referral slip</h2>
-        </div>
-        <div id="referral-slip" class="referral-slip">
-          <div class="referral-header"><strong>Bilharzia Watch</strong><span data-i18n="referralSlip">Referral slip</span></div>
-          <div class="referral-grid">
-            <label><span data-i18n="patientId">Patient / case ID</span><input id="referral-id" type="text" maxlength="40"></label>
-            <label><span data-i18n="referralDate">Date</span><input id="referral-date" type="date"></label>
-            <label><span data-i18n="priorityLabel">Priority</span><input id="referral-priority" type="text" readonly></label>
-            <label><span data-i18n="referralTest">Suggested test to discuss</span><input id="referral-test" type="text" readonly></label>
-          </div>
-          <fieldset class="lab-results"><legend data-i18n="labResults">Lab result</legend><label><input type="checkbox" id="lab-negative"> <span data-i18n="labNegative">Negative</span></label><label><input type="checkbox" id="lab-positive"> <span data-i18n="labPositive">Positive</span></label><label><input type="checkbox" id="lab-pending"> <span data-i18n="labPending">Pending</span></label></fieldset>
-          <label class="notes-field"><span data-i18n="clinicalNotes">Clinical notes / follow-up plan</span><textarea id="referral-notes" rows="5"></textarea></label>
-          <div class="signature-grid"><label><span data-i18n="referringSignature">Referring worker signature</span><input type="text"></label><label><span data-i18n="clinicSignature">Clinic result / signature</span><input type="text"></label></div>
-        </div>
-        <div class="tool-actions"><button id="print-referral" class="button button-action" type="button" data-i18n="printReferral">Print referral slip</button></div>
-      </section>
-
-      <section class="section tool-section" id="followup" aria-labelledby="followup-title">
-        <div class="section-heading">
-          <div class="eyebrow eyebrow-dark" data-i18n="followupEyebrow">Offline care coordination</div>
-          <h2 id="followup-title" data-i18n="followupTitle">Follow-up tracker</h2>
-          <p data-i18n="followupIntro">Records are stored only in this browser. Use the minimum necessary ID and clear them when no longer needed.</p>
-        </div>
-        <div class="tool-panel">
-          <form id="followup-form" class="field-grid">
-            <label><span data-i18n="followupId">Case ID</span><input id="followup-id" type="text" maxlength="40" required></label>
-            <label><span data-i18n="followupStatus">Status</span><select id="followup-status" required><option value="Screened" data-i18n="statusScreened">Screened</option><option value="Referred" data-i18n="statusReferred">Referred</option><option value="Tested" data-i18n="statusTested">Tested</option><option value="Treatment discussed" data-i18n="statusTreatment">Treatment discussed</option><option value="Closed" data-i18n="statusClosed">Closed</option></select></label>
-            <label><span data-i18n="followupDate">Update date</span><input id="followup-date" type="date" required></label>
-            <label><span data-i18n="followupNote">Short note</span><input id="followup-note" type="text" maxlength="120"></label>
-          </form>
-          <div class="tool-actions"><button id="add-followup" class="button button-action" type="button" data-i18n="saveFollowup">Save update</button><button id="export-csv" class="button button-muted" type="button" data-i18n="exportCsv">Export CSV</button></div>
-          <div class="table-wrap"><table class="records-table"><thead><tr><th data-i18n="followupId">Case ID</th><th data-i18n="followupStatus">Status</th><th data-i18n="followupDate">Update date</th><th data-i18n="followupNote">Short note</th><th></th></tr></thead><tbody id="followup-body"></tbody></table></div>
+        <div class="tools-grid">
+          <a class="tool-card" href="./activity.html"><span>01</span><strong data-i18n="navCoach">Activity advice</strong><p data-i18n="toolsActivity">Tailored prevention guidance for a real water activity.</p></a>
+          <a class="tool-card" href="./triage.html"><span>02</span><strong data-i18n="navTriage">Risk triage</strong><p data-i18n="toolsTriage">Get a red, yellow or green education priority.</p></a>
+          <a class="tool-card" href="./referral.html"><span>03</span><strong data-i18n="navReferral">Referral slip</strong><p data-i18n="toolsReferral">Print a clean one-page clinic referral.</p></a>
+          <a class="tool-card" href="./followup.html"><span>04</span><strong data-i18n="navFollowup">Follow-up</strong><p data-i18n="toolsFollowup">Track screening and referral status locally.</p></a>
         </div>
       </section>
 

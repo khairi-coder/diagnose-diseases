@@ -24,6 +24,20 @@ a:focus-visible { outline: 3px solid #e6aa43; outline-offset: 4px; border-radius
 .topbar nav { display: flex; gap: 22px; margin-left: auto; }
 .topbar nav a { color: var(--muted); font-size: 13px; font-weight: 750; text-decoration: none; }
 .topbar nav a:hover, .text-link:hover { color: var(--teal); text-decoration: underline; }
+.main-nav { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.main-nav > a { color: var(--ink); }
+.nav-menu { position: relative; }
+.nav-menu summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; color: var(--teal-dark); background: white; font-size: 13px; font-weight: 800; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu-panel { position: absolute; z-index: 20; right: 0; top: calc(100% + 8px); width: 210px; display: grid; gap: 2px; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 12px 30px #153c3020; }
+.nav-menu-panel a { border-radius: 8px; padding: 9px 10px; color: var(--ink); }
+.nav-menu-panel a:hover { background: var(--mint); text-decoration: none; }
+.tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tool-card { min-height: 150px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: white; text-decoration: none; }
+.tool-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.tool-card span { display: block; margin-bottom: 14px; color: var(--teal); font-size: 11px; font-weight: 900; }
+.tool-card strong { display: block; font-size: 15px; }
+.tool-card p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
 .language-control { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 750; white-space: nowrap; }
 .language-control select { min-height: 36px; padding: 6px 27px 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font: inherit; cursor: pointer; }
 .language-control select:focus-visible { outline: 3px solid #e6aa43; outline-offset: 3px; }
@@ -126,11 +140,11 @@ a:focus-visible { outline: 3px solid #e6aa43; outline-offset: 4px; border-radius
 
 @media (max-width: 900px) {
   .card-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { min-height: 0; }
   .care-section { grid-template-columns: 1fr; }
   .topbar { flex-wrap: wrap; gap: 12px; padding: 14px 0; }
-  .topbar nav { order: 3; width: 100%; margin: 0; }
-  .status { margin-left: auto; }
+  .main-nav { order: 2; margin-left: auto; }
 }
 @media (max-width: 520px) {
   .shell { padding: 0 15px; }
@@ -139,6 +153,7 @@ a:focus-visible { outline: 3px solid #e6aa43; outline-offset: 4px; border-radius
   .hero-actions { align-items: stretch; flex-direction: column; }
   .button { width: 100%; }
   .quiz-actions { align-items: stretch; flex-direction: column; }
+  .tools-grid { grid-template-columns: 1fr; }
   .section { padding-top: 34px; }
   .prevention-grid { grid-template-columns: 1fr; }
   .field-grid, .referral-grid, .signature-grid { grid-template-columns: 1fr; }

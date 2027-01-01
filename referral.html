@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#075f5a"><title>Referral slip — Bilharzia Watch</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">⌁</span><span>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></span></a><nav class="main-nav"><a href="./index.html">Home</a><details class="nav-menu"><summary>Tools</summary><div class="nav-menu-panel"><a href="./activity.html">Activity advice</a><a href="./triage.html">Risk triage</a><a href="./referral.html">Referral slip</a><a href="./followup.html">Follow-up</a></div></details></nav></header>
+<main><section class="activity-page">
+<a class="back-link" href="./index.html">← Back to Bilharzia Watch</a>
+<div class="section-heading"><div class="eyebrow eyebrow-dark">Clinic connection</div><h1>One-page referral slip</h1></div>
+<div id="referral-slip" class="referral-slip">
+  <div class="referral-header"><strong>Bilharzia Watch</strong><span>Referral slip</span></div>
+  <div class="referral-grid"><label><span>Patient / case ID</span><input id="referral-id" maxlength="40"></label><label><span>Date</span><input id="referral-date" type="date"></label><label><span>Priority</span><input id="referral-priority" readonly></label><label><span>Tests to discuss</span><input id="referral-test" readonly></label></div>
+  <fieldset class="lab-results"><legend>Lab result</legend><label><input type="checkbox" id="lab-negative"> Negative</label><label><input type="checkbox" id="lab-positive"> Positive</label><label><input type="checkbox" id="lab-pending"> Pending</label></fieldset>
+  <label class="notes-field"><span>Clinical notes / follow-up plan</span><textarea id="referral-notes" rows="5"></textarea></label>
+  <div class="signature-grid"><label><span>Referring worker signature</span><input></label><label><span>Clinic result / signature</span><input></label></div>
+</div>
+<div class="tool-actions"><button id="print-referral" class="button button-action" type="button">Print referral slip</button></div>
+</section></main></div>
+<script>
+document.querySelector("#referral-date").value=new Date().toISOString().slice(0,10);
+try{const data=JSON.parse(sessionStorage.getItem("bilharziaReferral")||"null");if(data){document.querySelector("#referral-id").value=data.id||"";document.querySelector("#referral-priority").value=data.level||"";document.querySelector("#referral-test").value=data.test||"";}}catch{}
+document.querySelector("#print-referral").addEventListener("click",()=>window.print());
+</script></body></html>

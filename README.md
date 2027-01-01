@@ -8,10 +8,10 @@ Bilharzia Watch shares practical information about freshwater exposure, preventi
 
 - English and Hausa language switch; the app uses Hausa automatically when the browser's preferred language is Hausa, otherwise English.
 - Prevention guidance and clear explanations of schistosomiasis transmission.
-- A separate activity-advice page for farming/irrigation, washing, swimming, fishing, and other water-related activities.
-- An educational red/yellow/green risk-priority tool for qualified health workers.
-- A one-page referral slip with fields for priority, test discussion, lab-result checkboxes, notes, and signatures.
-- An offline follow-up tracker with local storage and CSV export.
+- A separate activity-advice page for farming/irrigation, washing, swimming, fishing, and other activities.
+- A separate red/yellow/green risk-priority tool that considers age, water proximity, water-contact habit, symptoms and past treatment. It is an educational priority aid, not a diagnosis or validated clinical protocol.
+- A separate one-page referral slip with priority, test discussion, lab checkboxes, notes and signatures.
+- A separate offline follow-up tracker with local browser storage, removal, clear-all and CSV export.
 - Non-diagnostic advice on when to seek assessment and what information to share with a health worker.
 - Kano context linked to a published study, with a note that historical study results are not a current risk map.
 - Mobile-friendly layout and an offline-capable app shell.

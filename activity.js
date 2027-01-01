@@ -62,7 +62,6 @@ function setLanguage(language) {
   document.querySelector("#activity-language-label").textContent = text.language;
   languageSelect.setAttribute("aria-label", text.choose);
   languageSelect.value = language;
-  document.querySelector("#offline-status").textContent = text.offline;
   document.querySelector("#back-link").textContent = text.back;
   document.querySelector("#activity-eyebrow").textContent = text.eyebrow;
   document.querySelector("#activity-title").textContent = text.heading;
