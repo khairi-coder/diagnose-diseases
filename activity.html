@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075f5a">
+  <meta name="description" content="Activity-specific freshwater exposure prevention guidance.">
+  <title>Activity prevention advice — Bilharzia Watch</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Bilharzia Watch home">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></span>
+      </a>
+      <label class="language-control"><span id="activity-language-label">Language</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="ha">Hausa</option></select></label>
+      <span class="status" id="offline-status">Works offline</span>
+    </header>
+    <main>
+      <section class="activity-page">
+        <a class="back-link" href="./index.html" id="back-link">← Back to Bilharzia Watch</a>
+        <div class="section-heading">
+          <div class="eyebrow eyebrow-dark" id="activity-eyebrow">Advice for real-life water activities</div>
+          <h1 id="activity-title">Choose an activity for practical prevention ideas</h1>
+          <p id="activity-intro">Advice is general and does not label a person or water source as safe or unsafe. Follow up-to-date local health guidance.</p>
+        </div>
+        <div class="coach-panel">
+          <label id="activity-label" for="activity-select">Which activity involves water?</label>
+          <select id="activity-select">
+            <option value="" id="activity-choose">Choose an activity</option>
+            <option value="farming" id="activity-farming">Farming or irrigation</option>
+            <option value="washing" id="activity-washing">Washing clothes or household items</option>
+            <option value="swimming" id="activity-swimming">Swimming or bathing</option>
+            <option value="fishing" id="activity-fishing">Fishing</option>
+            <option value="other" id="activity-other">Another activity</option>
+          </select>
+          <p class="coach-hint" id="activity-hint">If avoiding water contact is not realistic, ask a local health worker about options that fit your situation. No time of day or protective habit guarantees safety.</p>
+          <div id="activity-guidance" class="activity-guidance hidden" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./activity.js" defer></script>
+</body>
+</html>

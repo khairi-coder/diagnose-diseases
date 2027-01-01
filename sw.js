@@ -1,5 +1,5 @@
-const CACHE = "bilharzia-watch-v10";
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "bilharzia-watch-v11";
+const ASSETS = ["./", "./index.html", "./activity.html", "./styles.css", "./app.js", "./activity.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));

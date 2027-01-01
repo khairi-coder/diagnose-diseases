@@ -8,6 +8,9 @@ const translations = {
     navPrevent: "Prevent",
     navCoach: "Activity advice",
     navQuiz: "Knowledge check",
+    navTriage: "Risk triage",
+    navReferral: "Referral slip",
+    navFollowup: "Follow-up",
     navHelp: "Get help",
     languageLabel: "Language",
     chooseLanguage: "Choose language",
@@ -101,6 +104,61 @@ const translations = {
     footerIntro: "Community health education prototype.",
     sourceLabel: "Sources:",
     footerDisclaimer: "Health guidance should be reviewed with local health professionals. This app does not collect or save personal health information."
+    ,triageEyebrow: "Field screening support",
+    triageTitle: "Risk triage engine",
+    triageIntro: "This produces an educational priority, not a diagnosis. A qualified health worker makes all testing and treatment decisions.",
+    triageId: "Case or patient ID",
+    triageAge: "Age in years",
+    triageVillage: "Village proximity to dam or river",
+    triageHabit: "Main water-contact habit",
+    triageSymptoms: "Symptoms or warning signs",
+    triageTreatment: "Past Praziquantel treatment",
+    chooseOption: "Choose",
+    proximityHigh: "Direct or frequent",
+    proximityMedium: "Nearby or occasional",
+    proximityLow: "Far or unknown",
+    habitFrequent: "Farming, fishing or swimming regularly",
+    habitOccasional: "Washing or occasional contact",
+    habitNone: "No known freshwater contact",
+    symptomsUrgent: "Blood in urine/stool or severe concern",
+    symptomsPossible: "Pain, diarrhoea or other persistent concern",
+    symptomsNone: "None reported or unknown",
+    treatmentRecent: "Within the last year",
+    treatmentOld: "More than one year ago or unknown",
+    treatmentNever: "Never / not sure",
+    triageCalculate: "Calculate priority",
+    clearAnswers: "Clear",
+    priorityLabel: "Priority",
+    triageSafety: "This priority does not confirm infection. The health worker decides whether to test and which test is appropriate.",
+    useReferral: "Use for referral slip",
+    referralEyebrow: "Clinic connection",
+    referralTitle: "One-page referral slip",
+    referralSlip: "Referral slip",
+    patientId: "Patient / case ID",
+    referralDate: "Date",
+    referralTest: "Suggested test to discuss",
+    labResults: "Lab result",
+    labNegative: "Negative",
+    labPositive: "Positive",
+    labPending: "Pending",
+    clinicalNotes: "Clinical notes / follow-up plan",
+    referringSignature: "Referring worker signature",
+    clinicSignature: "Clinic result / signature",
+    printReferral: "Print referral slip",
+    followupEyebrow: "Offline care coordination",
+    followupTitle: "Follow-up tracker",
+    followupIntro: "Records are stored only in this browser. Use the minimum necessary ID and clear them when no longer needed.",
+    followupId: "Case ID",
+    followupStatus: "Status",
+    followupDate: "Update date",
+    followupNote: "Short note",
+    statusScreened: "Screened",
+    statusReferred: "Referred",
+    statusTested: "Tested",
+    statusTreatment: "Treatment discussed",
+    statusClosed: "Closed",
+    saveFollowup: "Save update",
+    exportCsv: "Export CSV"
   },
   ha: {
     pageTitle: "Bilharzia Watch — Kariyar lafiya da neman taimako",
@@ -111,6 +169,9 @@ const translations = {
     navPrevent: "Kariya",
     navCoach: "Shawarar ayyuka",
     navQuiz: "Gwajin sani",
+    navTriage: "Gano fifiko",
+    navReferral: "Takardar tura",
+    navFollowup: "Bibiyar bayan",
     navHelp: "Neman taimako",
     languageLabel: "Harshe",
     chooseLanguage: "Zaɓi harshe",
@@ -203,55 +264,67 @@ const translations = {
     noticeText: "Bilharzia Watch don ilimantarwa ne kawai. Ba ta gano ko kawar da yiwuwar cuta, ba ta ba da shawarar magani, kuma ba ta maye gurbin shawarar ƙwararren ma'aikacin lafiya.",
     footerIntro: "Samfurin manhajar ilimantar da al'umma kan lafiya.",
     sourceLabel: "Madogara:",
-    footerDisclaimer: "Ya kamata ƙwararrun ma'aikatan lafiya na yankin su duba bayanan kafin amfani. Wannan manhaja ba ta tattarawa ko adana bayanan lafiyar mutum."
+    footerDisclaimer: "Ya kamata ƙwararrun ma'aikatan lafiya na yankin su duba bayanan kafin amfani. Wannan manhaja ba ta tattarawa ko adana bayanan lafiyar mutum.",
+    triageEyebrow: "Taimakon tantancewa a wurin aiki",
+    triageTitle: "Na'urar gano fifikon haɗari",
+    triageIntro: "Wannan na ba da fifiko na ilimi kawai, ba ganewar cuta ba. Ƙwararren ma'aikacin lafiya ne ke yanke shawarar gwaji da jiyya.",
+    triageId: "Lambar shari'a ko majiyyaci",
+    triageAge: "Shekaru",
+    triageVillage: "Nisan ƙauye da dam ko kogin",
+    triageHabit: "Babban hanyar taɓa ruwa",
+    triageSymptoms: "Alamomi ko abubuwan damuwa",
+    triageTreatment: "An taɓa a yi wa majiyyaci Praziquantel?",
+    chooseOption: "Zaɓa",
+    proximityHigh: "Kai tsaye ko akai-akai",
+    proximityMedium: "Kusa ko lokaci-lokaci",
+    proximityLow: "Nesa ko ba a sani ba",
+    habitFrequent: "Noma, kamun kifi ko iyo akai-akai",
+    habitOccasional: "Wanke-wanke ko taɓa ruwa lokaci-lokaci",
+    habitNone: "Ba a san taɓa ruwan ƙasa ba",
+    symptomsUrgent: "Jini a fitsari/bayan gida ko wata matsala mai tsanani",
+    symptomsPossible: "Ciwon ciki, gudawa ko wata matsala mai ci gaba",
+    symptomsNone: "Babu alama ko ba a sani ba",
+    treatmentRecent: "A cikin shekara guda",
+    treatmentOld: "Fiye da shekara ɗaya ko ba a sani ba",
+    treatmentNever: "Ba a taɓa yi ba / ba a da tabbas",
+    triageCalculate: "Gano fifiko",
+    clearAnswers: "Share",
+    priorityLabel: "Fifiko",
+    triageSafety: "Wannan fifiko ba ya tabbatar da cuta. Ma'aikacin lafiya ne ke yanke shawarar gwaji da irin gwajin da ya dace.",
+    useReferral: "Yi amfani da takardar tura",
+    referralEyebrow: "Haɗa majiyyaci da asibiti",
+    referralTitle: "Takardar tura mai shafi ɗaya",
+    referralSlip: "Takardar tura",
+    patientId: "Lambar majiyyaci / shari'a",
+    referralDate: "Rana",
+    referralTest: "Gwajin da za a tattauna",
+    labResults: "Sakamakon gwaji",
+    labNegative: "Bai fita ba",
+    labPositive: "Ya fito",
+    labPending: "Ana jira",
+    clinicalNotes: "Bayanan likita / shirin bin bayan",
+    referringSignature: "Sa hannu na ma'aikacin mai tura",
+    clinicSignature: "Sakamako / sa hannun asibiti",
+    printReferral: "Buga takardar tura",
+    followupEyebrow: "Bibiyar kulawa ba tare da intanet ba",
+    followupTitle: "Jerin bin bayan majiyyaci",
+    followupIntro: "Ana adana bayanai a wannan burauza kawai. Ku yi amfani da lamba mafi ƙaranci kuma ku share idan ba sa buƙata.",
+    followupId: "Lambar shari'a",
+    followupStatus: "Halaye",
+    followupDate: "Ranar sabuntawa",
+    followupNote: "Taƙaitaccen bayani",
+    statusScreened: "An tantance",
+    statusReferred: "An tura",
+    statusTested: "An gwada",
+    statusTreatment: "An tattauna jiyya",
+    statusClosed: "An rufe",
+    saveFollowup: "Ajiye sabuntawa",
+    exportCsv: "Fitar da CSV"
   }
 };
 
 const languageSelect = document.querySelector("#language-select");
-const activitySelect = document.querySelector("#activity-select");
-const activityGuidance = document.querySelector("#activity-guidance");
-const quizForm = document.querySelector("#knowledge-quiz");
-const quizResult = document.querySelector("#quiz-result");
-const quizQuestions = [
-  { name: "q1", correct: "b", feedback: "#quiz-feedback-1", correctKey: "quiz1Correct", incorrectKey: "quiz1Incorrect" },
-  { name: "q2", correct: "a", feedback: "#quiz-feedback-2", correctKey: "quiz2Correct", incorrectKey: "quiz2Incorrect" },
-  { name: "q3", correct: "b", feedback: "#quiz-feedback-3", correctKey: "quiz3Correct", incorrectKey: "quiz3Incorrect" }
-];
 let currentLanguage = "en";
-let lastQuizAnswers = null;
-
-function renderActivityGuidance() {
-  const activity = activitySelect.value;
-  activityGuidance.classList.toggle("hidden", !activity);
-  if (activity) {
-    activityGuidance.textContent = translations[currentLanguage].activityAdvice[activity];
-  }
-}
-
-function clearQuizMessages() {
-  quizQuestions.forEach((question) => {
-    const feedback = document.querySelector(question.feedback);
-    feedback.textContent = "";
-    feedback.classList.remove("is-correct", "is-incorrect");
-  });
-  quizResult.textContent = "";
-}
-
-function renderQuizResults() {
-  if (!lastQuizAnswers) return;
-
-  const copy = translations[currentLanguage];
-  let score = 0;
-  quizQuestions.forEach((question) => {
-    const correct = lastQuizAnswers[question.name] === question.correct;
-    const feedback = document.querySelector(question.feedback);
-    feedback.textContent = copy[correct ? question.correctKey : question.incorrectKey];
-    feedback.classList.toggle("is-correct", correct);
-    feedback.classList.toggle("is-incorrect", !correct);
-    if (correct) score += 1;
-  });
-  quizResult.textContent = copy.quizScore.replace("{score}", String(score));
-}
 
 function setLanguage(language) {
   const selectedLanguage = translations[language] ? language : "en";
@@ -269,39 +342,158 @@ function setLanguage(language) {
   });
   languageSelect.setAttribute("aria-label", copy.chooseLanguage);
   languageSelect.value = selectedLanguage;
-  renderActivityGuidance();
-  renderQuizResults();
 }
 
 languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
-activitySelect.addEventListener("change", renderActivityGuidance);
-quizForm.addEventListener("change", () => {
-  lastQuizAnswers = null;
-  clearQuizMessages();
-});
-quizForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const answers = Object.fromEntries(
-    quizQuestions.map((question) => [
-      question.name,
-      quizForm.querySelector(`input[name="${question.name}"]:checked`)?.value || ""
-    ])
-  );
-  const unanswered = quizQuestions.find((question) => !answers[question.name]);
-  if (unanswered) {
-    quizResult.textContent = translations[currentLanguage].quizIncomplete;
-    quizForm.querySelector(`input[name="${unanswered.name}"]`).focus();
-    return;
-  }
-  lastQuizAnswers = answers;
-  renderQuizResults();
-});
-quizForm.addEventListener("reset", () => {
-  lastQuizAnswers = null;
-  clearQuizMessages();
-});
 setLanguage(navigator.language?.toLowerCase().startsWith("ha") ? "ha" : "en");
 document.querySelector("#year").textContent = String(new Date().getFullYear());
+
+const triageForm = document.querySelector("#triage-form");
+const triageResult = document.querySelector("#triage-result");
+const priorityLevel = document.querySelector("#priority-level");
+const priorityReason = document.querySelector("#priority-reason");
+const priorityTest = document.querySelector("#priority-test");
+let latestTriage = null;
+
+triageForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!triageForm.reportValidity()) return;
+
+  const age = Number(document.querySelector("#triage-age").value);
+  const proximity = document.querySelector("#triage-proximity").value;
+  const habit = document.querySelector("#triage-habit").value;
+  const symptoms = document.querySelector("#triage-symptoms").value;
+  const treatment = document.querySelector("#triage-treatment").value;
+
+  let level = "Green";
+  let reason = currentLanguage === "ha"
+    ? "Rahoton bayyanar cutar a yanzu yana da ƙarami; a ci gaba da rigakafi kuma a nemi shawarwarin lafiya idan akwai damuwa."
+    : "Reported exposure and symptoms are low priority; continue prevention and seek health advice if concerns arise.";
+  let test = currentLanguage === "ha"
+    ? "A tattauna gwaji da ma'aikacin lafiya; ba a ba da shawarar gwaji da manhajar da kanta ba."
+    : "Discuss appropriate testing with a qualified health worker; do not select a test based on this app alone.";
+
+  if (symptoms === "urgent") {
+    level = "Red";
+    reason = currentLanguage === "ha"
+      ? "An ba da bayani kan alamar jini ko wata matsala mai tsanani. A tura majiyyaci gaggauta ga ƙwararren ma'aikacin lafiya."
+      : "Blood in urine/stool or a severe concern was reported. Arrange prompt assessment by a qualified health worker.";
+  } else if (symptoms === "possible" || proximity === "high" || habit === "frequent" || (age < 15 && proximity !== "low")) {
+    level = "Yellow";
+    reason = currentLanguage === "ha"
+      ? "Jikewar bayyanar cutar ko taɓa ruwa da alama ya yi fifiko. A tattauna tantancewa da gwaji da ma'aikacin lafiya."
+      : "Combined exposure or persistent-symptom factors make timely assessment appropriate. Discuss testing with a health worker.";
+  }
+
+  if (symptoms === "urgent" && level === "Red") {
+    test = currentLanguage === "ha"
+      ? "A tattauna gwajin fitsari ta hanyar tantance ƙwayoyin cuta a dakin gwaje-gwaje idan ya dace; a tattauna maƙosan kwado/idin an yi zargin cutar kwado. Ma'aikacin lafiya ne ke yanke shawara."
+      : "Discuss urine laboratory examination (for example, microscopy or filtration) and stool testing (for example, Kato-Katz) if relevant. The health worker decides the test.";
+  } else if (level !== "Green") {
+    test = currentLanguage === "ha"
+      ? "A tattauna gwajin fitsari a dakin gwaje-gwaje don S. haematobium, ko gwajin bayan gida idan an zartar da shi. Ma'aikacin lafiya ne ke zaɓar gwajin."
+      : "Discuss urine laboratory examination for S. haematobium or stool examination where indicated. A health worker chooses the appropriate test.";
+  }
+
+  latestTriage = { id: document.querySelector("#triage-id").value.trim(), level, reason, test };
+  priorityLevel.textContent = level;
+  priorityLevel.className = "priority-" + level.toLowerCase();
+  priorityReason.textContent = reason;
+  priorityTest.textContent = test;
+  triageResult.classList.remove("hidden");
+  triageResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+document.querySelector("#create-referral").addEventListener("click", () => {
+  if (!latestTriage) return;
+  document.querySelector("#referral-id").value = latestTriage.id;
+  document.querySelector("#referral-priority").value = latestTriage.level;
+  document.querySelector("#referral-test").value = latestTriage.test;
+  document.querySelector("#referral-date").value = new Date().toISOString().slice(0, 10);
+  document.querySelector("#referral").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelector("#print-referral").addEventListener("click", () => window.print());
+
+const FOLLOWUP_KEY = "bilharzia-watch-followups-v1";
+let followups = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(FOLLOWUP_KEY) || "[]");
+  followups = Array.isArray(stored) ? stored : [];
+} catch {
+  followups = [];
+}
+
+function escapeCsv(value) {
+  const text = String(value ?? "");
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[character]));
+}
+
+function renderFollowups() {
+  const body = document.querySelector("#followup-body");
+  body.innerHTML = followups.map((record, index) => `
+    <tr>
+      <td>${escapeHtml(record.id)}</td>
+      <td>${escapeHtml(record.status)}</td>
+      <td>${escapeHtml(record.date)}</td>
+      <td>${escapeHtml(record.note)}</td>
+      <td><button class="remove-record" type="button" data-index="${index}" aria-label="Remove record">×</button></td>
+    </tr>
+  `).join("");
+}
+
+function saveFollowups() {
+  try {
+    localStorage.setItem(FOLLOWUP_KEY, JSON.stringify(followups));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+document.querySelector("#followup-date").value = new Date().toISOString().slice(0, 10);
+document.querySelector("#add-followup").addEventListener("click", () => {
+  const id = document.querySelector("#followup-id").value.trim();
+  const status = document.querySelector("#followup-status").value;
+  const date = document.querySelector("#followup-date").value;
+  const note = document.querySelector("#followup-note").value.trim();
+  if (!id || !date) {
+    document.querySelector("#followup-id").reportValidity();
+    document.querySelector("#followup-date").reportValidity();
+    return;
+  }
+  followups.push({ id, status, date, note });
+  if (!saveFollowups()) return;
+  renderFollowups();
+  document.querySelector("#followup-id").value = "";
+  document.querySelector("#followup-note").value = "";
+});
+
+document.querySelector("#followup-body").addEventListener("click", (event) => {
+  const button = event.target.closest(".remove-record");
+  if (!button) return;
+  followups.splice(Number(button.dataset.index), 1);
+  if (saveFollowups()) renderFollowups();
+});
+
+document.querySelector("#export-csv").addEventListener("click", () => {
+  const rows = [["Case ID", "Status", "Update date", "Short note"], ...followups.map((record) => [record.id, record.status, record.date, record.note])];
+  const csv = rows.map((row) => row.map(escapeCsv).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "bilharzia-follow-up.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+renderFollowups();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
