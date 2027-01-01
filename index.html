@@ -20,6 +20,8 @@
       <nav aria-label="Main navigation" data-i18n-aria-label="navLabel">
         <a href="#learn" data-i18n="navLearn">Learn</a>
         <a href="#protect" data-i18n="navPrevent">Prevent</a>
+        <a href="#coach" data-i18n="navCoach">Activity advice</a>
+        <a href="#quiz" data-i18n="navQuiz">Knowledge check</a>
         <a href="#care" data-i18n="navHelp">Get help</a>
       </nav>
       <label class="language-control">
@@ -97,6 +99,60 @@
             <p data-i18n="prevent4Text">Ask a health worker about local prevention, testing and authorised treatment programmes. Do not take medicine based on this app.</p>
           </article>
         </div>
+      </section>
+
+      <section class="section" id="coach" aria-labelledby="coach-title">
+        <div class="section-heading">
+          <div class="eyebrow eyebrow-dark" data-i18n="coachEyebrow">Advice for real-life water activities</div>
+          <h2 id="coach-title" data-i18n="coachTitle">Choose an activity for practical prevention ideas</h2>
+          <p data-i18n="coachIntro">Advice is general and does not label a person or water source as safe or unsafe. Follow up-to-date local health guidance.</p>
+        </div>
+        <div class="coach-panel">
+          <label for="activity-select" data-i18n="activityLabel">Which activity involves water?</label>
+          <select id="activity-select">
+            <option value="" data-i18n="activityChoose">Choose an activity</option>
+            <option value="farming" data-i18n="activityFarming">Farming or irrigation</option>
+            <option value="washing" data-i18n="activityWashing">Washing clothes or household items</option>
+            <option value="swimming" data-i18n="activitySwimming">Swimming or bathing</option>
+            <option value="fishing" data-i18n="activityFishing">Fishing</option>
+            <option value="other" data-i18n="activityOther">Another activity</option>
+          </select>
+          <p class="coach-hint" data-i18n="activityHint">If avoiding water contact is not realistic, ask a local health worker about options that fit your situation. No time of day or protective habit guarantees safety.</p>
+          <div id="activity-guidance" class="activity-guidance hidden" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="quiz" aria-labelledby="quiz-title">
+        <div class="section-heading">
+          <div class="eyebrow eyebrow-dark" data-i18n="quizEyebrow">Practice the decision, not trivia</div>
+          <h2 id="quiz-title" data-i18n="quizTitle">Spot the trap</h2>
+          <p data-i18n="quizIntro">Try three short scenarios. These are learning questions—not a screening test or a way to assess a real person.</p>
+        </div>
+        <form id="knowledge-quiz" novalidate>
+          <fieldset class="quiz-question">
+            <legend data-i18n="quiz1Question">A child had skin contact with freshwater in an area where transmission is known, but has no symptoms. Does that rule out infection?</legend>
+            <label class="quiz-option"><input type="radio" name="q1" value="a" required><span data-i18n="quiz1A">Yes. Without symptoms, there is no reason to ask about assessment.</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b"><span data-i18n="quiz1B">No. Some infections have few or no early symptoms; ask a health worker whether assessment is appropriate.</span></label>
+            <p class="quiz-feedback" id="quiz-feedback-1" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="quiz-question">
+            <legend data-i18n="quiz2Question">Someone has blood in their urine after river contact. Can this app confirm bilharzia or recommend medicine?</legend>
+            <label class="quiz-option"><input type="radio" name="q2" value="a" required><span data-i18n="quiz2A">No. The symptom can have other causes; seek assessment from a qualified health worker and do not self-medicate.</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b"><span data-i18n="quiz2B">Yes. The symptom and exposure are enough to diagnose it.</span></label>
+            <p class="quiz-feedback" id="quiz-feedback-2" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="quiz-question">
+            <legend data-i18n="quiz3Question">A river looks clear. Does its appearance prove that it is safe from schistosomiasis?</legend>
+            <label class="quiz-option"><input type="radio" name="q3" value="a" required><span data-i18n="quiz3A">Yes. Clear water is safe water.</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="b"><span data-i18n="quiz3B">No. Appearance cannot establish safety; follow current advice from local health authorities.</span></label>
+            <p class="quiz-feedback" id="quiz-feedback-3" aria-live="polite"></p>
+          </fieldset>
+          <div class="quiz-actions">
+            <button class="button button-action" type="submit" data-i18n="quizSubmit">Check answers</button>
+            <button class="button button-muted" type="reset" data-i18n="quizReset">Try again</button>
+          </div>
+          <p id="quiz-result" class="quiz-result" role="status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="care-section" id="care" aria-labelledby="care-title">

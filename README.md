@@ -8,6 +8,8 @@ Bilharzia Watch shares practical information about freshwater exposure, preventi
 
 - English and Hausa language switch; the app uses Hausa automatically when the browser's preferred language is Hausa, otherwise English.
 - Prevention guidance and clear explanations of schistosomiasis transmission.
+- Activity-specific prevention coaching for farming/irrigation, washing, swimming, fishing, and other water-related activities.
+- A three-scenario “Spot the trap” knowledge check focused on silent infection, symptom over-interpretation, and judging water by appearance.
 - Non-diagnostic advice on when to seek assessment and what information to share with a health worker.
 - Kano context linked to a published study, with a note that historical study results are not a current risk map.
 - Mobile-friendly layout and an offline-capable app shell.
@@ -31,6 +33,9 @@ The Hausa copy is an initial prototype translation. Before community use, have a
 
 - The app does not diagnose or rule out infection, calculate risk, or recommend medicines or dosages.
 - Symptoms can have other causes; a qualified health worker decides whether assessment or testing is appropriate.
+- Activity coaching is general education, not a guarantee of protection or a substitute for locally reviewed advice.
+- The quiz is educational only; its score is not a health-risk score.
+- No red/yellow/green triage, test selection, patient records, or CSV export is included. Those require validated clinical protocols and careful local data-protection planning.
 - No local clinic directory or water-site risk map is included because those need current, verified local data.
 - Prevention guidance should be reviewed with local health professionals and adapted for the community.
 - Historical prevalence findings are specific to the populations and locations studied; they should not be presented as current rates for all of Kano.

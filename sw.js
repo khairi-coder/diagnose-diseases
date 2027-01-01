@@ -1,4 +1,4 @@
-const CACHE = "bilharzia-watch-v8";
+const CACHE = "bilharzia-watch-v10";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
