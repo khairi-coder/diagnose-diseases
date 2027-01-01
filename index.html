@@ -5,15 +5,11 @@
 </head>
 <body>
 <div class="shell">
-<header class="topbar"><a class="brand" href="#" aria-label="Bilharzia Watch home"><div class="brand-mark" aria-hidden="true">⌁</div><div>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></div></a><nav class="top-nav" aria-label="Main navigation"><a href="#check">Screening</a><a href="#follow-up">Records</a><a href="#learn">Learn</a></nav><div class="status">Offline-first</div></header>
+<header class="topbar"><a class="brand" href="#" aria-label="Bilharzia Watch home"><div class="brand-mark" aria-hidden="true">⌁</div><div>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></div></a><nav class="top-nav" aria-label="Main navigation"><a href="#check">Screening</a><a href="#follow-up">Records</a></nav><div class="status">Offline-first</div></header>
 <main>
 <section class="hero" id="home"><div class="eyebrow">Offline-first community health support</div><h1>Screen. Refer.<br>Follow up.</h1><p>Bilharzia Watch helps community health workers organise freshwater exposure and symptom conversations, share prevention guidance, and support referral follow-up — even without an internet connection after the first visit.</p><div class="hero-actions"><a class="btn btn-primary" href="#check">Start a screening <span aria-hidden="true">→</span></a></div><div class="hero-flow" aria-label="How Bilharzia Watch works"><span>01 <b>Screen</b></span><i></i><span>02 <b>Refer</b></span><i></i><span>03 <b>Follow up</b></span></div></section>
 
-<section class="section" id="learn"><div class="section-head"><div><h2>Understand bilharzia</h2><p>Clear information to help you make safer decisions.</p></div></div><div class="grid">
-<article class="card"><div class="card-icon" aria-hidden="true">💧</div><h3>How it spreads</h3><p>Infected freshwater snails release tiny parasite larvae. These can enter the body through skin during contact with contaminated rivers, streams, ponds or lakes.</p></article>
-<article class="card"><div class="card-icon" aria-hidden="true">＋</div><h3>Signs to take seriously</h3><p>Blood in urine or stool, abdominal pain, diarrhoea or other persistent symptoms deserve assessment by a qualified health worker.</p></article>
-<article class="card"><div class="card-icon" aria-hidden="true">⌂</div><h3>Testing matters</h3><p>A health facility can assess exposure and arrange appropriate urine or stool tests. Symptoms alone cannot confirm bilharzia.</p></article>
-</div></section>
+
 <section class="section" id="check">
 <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Core tool · Community health workflow</div><h2>Screen, assess &amp; refer</h2><p>A structured checklist to support a conversation and help organise referral. It does not diagnose bilharzia.</p></div></div>
 <div class="workflow-banner"><strong>For community health education and referral support</strong><span>Do not enter names, phone numbers or other identifying details. This prototype keeps records on this device only.</span></div>
@@ -57,16 +53,6 @@
 </div>
 <p class="small-note">If “No symptoms” is selected, the other symptom boxes will be cleared.</p>
 </div>
-<div class="form-section">
-<div class="form-section-title"><span>04</span><div><h3>Prevention conversation checklist</h3><p>Tick the topics discussed during this visit.</p></div></div>
-<div class="tick-grid">
-<label class="tick-choice"><input type="checkbox" name="prevention" value="Avoid potentially unsafe freshwater contact"> Avoid potentially unsafe freshwater contact</label>
-<label class="tick-choice"><input type="checkbox" name="prevention" value="Use safe water where available"> Use safe water where available</label>
-<label class="tick-choice"><input type="checkbox" name="prevention" value="Use toilets and safe sanitation"> Use toilets and safe sanitation</label>
-<label class="tick-choice"><input type="checkbox" name="prevention" value="Seek assessment at a health facility"> Seek assessment at a health facility</label>
-<label class="tick-choice"><input type="checkbox" name="prevention" value="Ask about authorised community programmes"> Ask about authorised community programmes</label>
-</div>
-</div>
 <div class="form-actions"><button class="btn btn-teal" type="submit">Review next step</button><button class="btn btn-light" type="reset" id="clear-screen">Clear checklist</button></div>
 </form>
 <aside id="screen-result" class="screen-result hidden" aria-live="polite"><div class="result-label">Screening guidance</div><h3 id="screen-title"></h3><p id="screen-copy"></p><div class="alert" id="screen-alert"></div><div class="result-actions"><button class="btn btn-teal" id="save-record" type="button">Save local record</button><button class="btn btn-light" id="print-referral" type="button">Print referral summary</button></div><p class="small-note">This is not a diagnosis or a laboratory result. A qualified health worker decides what assessment and testing are appropriate.</p></aside>
@@ -74,25 +60,14 @@
 </section>
 <section class="section" id="follow-up">
 <div class="section-head"><div><div class="eyebrow" style="color:var(--teal)">Offline case register</div><h2>Referral &amp; follow-up tracker</h2><p>Review saved case codes and update their follow-up status on this device.</p></div></div>
-<div class="dashboard-stats"><article><span id="total-count">0</span><small>Saved records</small></article><article><span id="pending-count">0</span><small>Pending follow-up</small></article><article><span id="closed-count">0</span><small>Follow-up closed</small></article></div>
-<div class="panel records-panel"><div class="records-heading"><div><h3>Saved screening records</h3><p class="small-note">Records stay in this browser on this device. Clearing browser data may erase them.</p></div><button class="btn btn-light" id="export-records" type="button">Export CSV</button></div>
+<div class="panel records-panel"><div class="records-heading"><div><h3>Saved screening records</h3><p class="small-note">Records stay in this browser on this device. Clearing browser data may erase them.</p></div></div>
 <div id="empty-records" class="empty-records">No records saved yet. Complete the checklist above and choose “Save local record”.</div>
 <div class="table-wrap"><table id="records-table" class="records-table hidden"><thead><tr><th>Case code</th><th>Date</th><th>Next step</th><th>Follow-up</th></tr></thead><tbody id="records-body"></tbody></table></div>
 </div>
 </section>
 <div id="print-area" class="print-area hidden"></div>
-<section class="section"><div class="section-head"><div><h2>Everyday prevention</h2><p>Practical habits that help reduce exposure.</p></div></div><div class="steps">
-<article class="step"><h3>Avoid unsafe freshwater</h3><p>Avoid swimming, wading or bathing in freshwater that may be contaminated in affected areas.</p></article>
-<article class="step"><h3>Choose safer water</h3><p>Use safe water for drinking, bathing and household activities whenever available.</p></article>
-<article class="step"><h3>Support sanitation</h3><p>Use toilets and safe sanitation. Do not urinate or defecate in or near freshwater sources.</p></article>
-<article class="step"><h3>Follow health advice</h3><p>Take part in authorised community screening or treatment programmes when offered.</p></article>
-</div></section>
-<section class="section"><div class="section-head"><div><h2>Quick questions</h2><p>Important things to know before you act.</p></div></div><div class="faq">
-<details><summary>Can this app tell me if I have bilharzia?</summary><p>No. It only provides general awareness and next-step guidance. A qualified health worker and appropriate laboratory testing are needed to assess infection.</p></details>
-<details><summary>Can someone feel well and still need advice?</summary><p>Yes. Some infections may have few or no early symptoms. If you have had freshwater exposure in an affected area, ask a health worker whether assessment is appropriate.</p></details>
-<details><summary>Does avoiding unsafe water help?</summary><p>Yes. Avoiding contact with potentially contaminated freshwater is an important prevention measure. Safe water, sanitation and community health programmes are also important.</p></details>
-<details><summary>Does the app work without internet?</summary><p>After the first successful online visit, the app stores its core files on your device. Reopen it once while online first, then test it in airplane mode.</p></details>
-</div></section>
+
+
 <section class="section"><div class="alert red"><strong>Important health notice:</strong> Bilharzia Watch is an educational guide, not a diagnosis or treatment service. Do not start medicines based on this app. If you notice blood in urine or stool, or persistent symptoms, visit a health facility. Seek urgent care if you feel severely unwell or have heavy bleeding.</div></section>
 </main>
 <footer class="footer"><strong>Bilharzia Watch</strong> · Built for accessible community health education.<br>Health information sources: <a href="https://www.who.int/news-room/fact-sheets/detail/schistosomiasis" target="_blank" rel="noreferrer">WHO Schistosomiasis fact sheet (2026)</a> · <a href="https://chprbn.gov.ng/wp-content/uploads/2024/12/CHEW-Section-1-7-TEXT.pdf" target="_blank" rel="noreferrer">Nigeria National Standing Orders for CHEWs (2024)</a> · <a href="https://espen.afro.who.int/sites/default/files/content/document/Nigeria%20NTD%20Master%20Plan%202023%20-%202027.pdf" target="_blank" rel="noreferrer">Nigeria NTD Master Plan (2023–2027)</a>.<br>© <span id="year"></span> Bilharzia Watch. General information only; not a substitute for professional medical care.
