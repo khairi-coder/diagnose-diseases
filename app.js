@@ -55,9 +55,6 @@ function escapeHtml(value) {
   })[char]);
 }
 function renderRecords() {
-  document.querySelector("#total-count").textContent = records.length;
-  document.querySelector("#pending-count").textContent = records.filter((item) => item.status === "Pending").length;
-  document.querySelector("#closed-count").textContent = records.filter((item) => item.status === "Closed").length;
   emptyRecords.classList.toggle("hidden", records.length > 0);
   recordsTable.classList.toggle("hidden", records.length === 0);
   recordsBody.innerHTML = records.slice().reverse().map((item) => `
@@ -77,7 +74,6 @@ function getAssessment() {
   const water = selected("water");
   const area = water === "yes" ? selected("area") : "not applicable";
   const symptoms = checkedValues("symptom");
-  const prevention = checkedValues("prevention");
   const sources = checkedValues("source");
   const symptomFlag = symptoms.some((item) => ["Blood in urine", "Blood in stool", "Abdominal pain", "Diarrhoea", "Other persistent concern"].includes(item));
   let outcome, guidance, alert;
@@ -110,7 +106,7 @@ function getAssessment() {
     date: document.querySelector("#visit-date").value,
     ageBand: document.querySelector("#age-band").value,
     community: document.querySelector("#community").value.trim(),
-    water, area, sources, symptoms, prevention, outcome, guidance, alert
+    water, area, sources, symptoms, outcome, guidance, alert
   };
 }
 function showAssessment(assessment) {
@@ -201,22 +197,6 @@ recordsBody.addEventListener("change", (event) => {
   if (!item) return;
   item.status = event.target.value;
   if (persistRecords()) renderRecords();
-});
-document.querySelector("#export-records").addEventListener("click", () => {
-  if (!records.length) {
-    notify("There are no records to export yet.");
-    return;
-  }
-  const columns = ["code", "date", "ageBand", "community", "water", "area", "sources", "symptoms", "prevention", "outcome", "status"];
-  const csvCell = (value) => '"' + String(Array.isArray(value) ? value.join("; ") : value ?? "").replace(/"/g, '""') + '"';
-  const csv = [columns.join(","), ...records.map((item) => columns.map((key) => csvCell(item[key])).join(","))].join("\r\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "bilharzia-watch-screening-records.csv";
-  link.click();
-  URL.revokeObjectURL(url);
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 setNewVisit();
