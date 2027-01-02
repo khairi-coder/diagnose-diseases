@@ -12,6 +12,10 @@
 
 **Live app:** https://khairi-coder.github.io/diagnose-diseases/
 
+## AI use disclosure
+
+Gemini AI was used to brainstorm project ideas and concepts. GitHub Copilot was used to assist with coding, implementation, and project documentation. AI suggestions were adapted for this prototype. The health guidance and triage logic are not clinically validated and should be reviewed by qualified health professionals and local public-health partners before real-world use.
+
 ## The problem
 
 Schistosomiasis is transmitted when skin comes into contact with freshwater containing infective parasite larvae. Nigeria has a major burden of the disease, and Kano State has recorded transmission in multiple rural communities.
