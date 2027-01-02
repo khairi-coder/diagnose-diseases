@@ -122,9 +122,11 @@ The triage rule in this prototype is deliberately simple and should be reviewed 
 ## Privacy and offline design
 
 - No backend or account is required.
+- The English/Hausa selection is remembered across pages on the same browser and device. On first use, Hausa is selected when the browser language is Hausa; otherwise English is used.
 - No precise location or patient name is collected in the normal workflow.
 - Follow-up records remain in browser local storage.
 - Triage-to-referral details use temporary session storage.
+- The language preference is saved locally and shared across the app pages.
 - Clearing browser data removes local records.
 - CSV export is a deliberate user action and should be handled according to local data-protection practice.
 - The app shell is cached by a service worker after a successful first visit, allowing core pages to reopen offline.

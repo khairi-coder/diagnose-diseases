@@ -1,10 +1,12 @@
 const copy = {
   en: {
     title: "Activity prevention advice — Bilharzia Watch",
+    brandSubtitle: "COMMUNITY HEALTH GUIDE",
     language: "Language",
     choose: "Choose language",
     offline: "Works offline",
     back: "← Back to Bilharzia Watch",
+    nav: { home:"Home",tools:"Tools",activity:"Activity advice",triage:"Risk triage",referral:"Referral slip",followup:"Follow-up" },
     eyebrow: "Advice for real-life water activities",
     heading: "Choose an activity for practical prevention ideas",
     intro: "Advice is general and does not label a person or water source as safe or unsafe. Follow up-to-date local health guidance.",
@@ -26,10 +28,12 @@ const copy = {
   },
   ha: {
     title: "Shawarar kariya kan ayyuka — Bilharzia Watch",
+    brandSubtitle: "BAYANIN LAFIYAR AL'UMMA",
     language: "Harshe",
     choose: "Zaɓi harshe",
     offline: "Yana aiki ba tare da intanet ba",
     back: "← Koma zuwa Bilharzia Watch",
+    nav: { home:"Farko",tools:"Kayan aiki",activity:"Shawarar ayyuka",triage:"Gano fifiko",referral:"Takardar tura",followup:"Bibiyar bayan" },
     eyebrow: "Shawara kan ayyukan yau da kullum da ruwa",
     heading: "Zaɓi aiki domin ganin shawarwarin kariya",
     intro: "Waɗannan shawarwari na gama-gari ne; ba sa tabbatar da cewa mutum ko wurin ruwa yana da aminci ko haɗari. Ku bi sabbin shawarwarin lafiya na yankinku.",
@@ -59,10 +63,17 @@ function setLanguage(language) {
   const text = copy[language] ? copy[language] : copy.en;
   document.documentElement.lang = language;
   document.title = text.title;
+  document.querySelector("#brand-subtitle").textContent = text.brandSubtitle;
   document.querySelector("#activity-language-label").textContent = text.language;
   languageSelect.setAttribute("aria-label", text.choose);
   languageSelect.value = language;
   document.querySelector("#back-link").textContent = text.back;
+  document.querySelector("#nav-home").textContent = text.nav.home;
+  document.querySelector("#nav-tools").textContent = text.nav.tools;
+  document.querySelector("#nav-activity").textContent = text.nav.activity;
+  document.querySelector("#nav-triage").textContent = text.nav.triage;
+  document.querySelector("#nav-referral").textContent = text.nav.referral;
+  document.querySelector("#nav-followup").textContent = text.nav.followup;
   document.querySelector("#activity-eyebrow").textContent = text.eyebrow;
   document.querySelector("#activity-title").textContent = text.heading;
   document.querySelector("#activity-intro").textContent = text.intro;
@@ -77,11 +88,14 @@ function setLanguage(language) {
   if (activitySelect.value) guidance.textContent = text.advice[activitySelect.value];
 }
 
-languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
+languageSelect.addEventListener("change", () => {
+  window.bilharziaLanguage.set(languageSelect.value);
+  setLanguage(languageSelect.value);
+});
 activitySelect.addEventListener("change", () => {
   const language = languageSelect.value;
   guidance.classList.toggle("hidden", !activitySelect.value);
   if (activitySelect.value) guidance.textContent = copy[language].advice[activitySelect.value];
 });
 
-setLanguage(navigator.language?.toLowerCase().startsWith("ha") ? "ha" : "en");
+setLanguage(window.bilharziaLanguage.get());

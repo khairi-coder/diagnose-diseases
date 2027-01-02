@@ -15,9 +15,9 @@
     <header class="topbar">
       <a class="brand" href="./index.html" aria-label="Bilharzia Watch home">
         <span class="brand-mark" aria-hidden="true">⌁</span>
-        <span>Bilharzia Watch<small>COMMUNITY HEALTH GUIDE</small></span>
+        <span>Bilharzia Watch<small id="brand-subtitle">COMMUNITY HEALTH GUIDE</small></span>
       </a>
-      <nav class="main-nav" aria-label="Tool navigation"><a href="./index.html">Home</a>      <details class="nav-menu"><summary>Tools</summary><div class="nav-menu-panel"><a href="./activity.html">Activity advice</a><a href="./triage.html">Risk triage</a><a href="./referral.html">Referral slip</a><a href="./followup.html">Follow-up</a></div></details></nav>
+      <nav class="main-nav" aria-label="Tool navigation"><a href="./index.html" id="nav-home">Home</a><details class="nav-menu"><summary id="nav-tools">Tools</summary><div class="nav-menu-panel"><a href="./activity.html" id="nav-activity">Activity advice</a><a href="./triage.html" id="nav-triage">Risk triage</a><a href="./referral.html" id="nav-referral">Referral slip</a><a href="./followup.html" id="nav-followup">Follow-up</a></div></details></nav>
       <label class="language-control"><span id="activity-language-label">Language</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="ha">Hausa</option></select></label>
     </header>
     <main>
@@ -44,6 +44,7 @@
       </section>
     </main>
   </div>
+  <script src="./language-preference.js" defer></script>
   <script src="./activity.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ const translations = {
     metaDescription: "Offline-friendly schistosomiasis prevention and care guidance for communities in Kano, Nigeria.",
     homeLabel: "Bilharzia Watch home", navLabel: "Main navigation", navHome: "Home", navTools: "Tools",
     navCoach: "Activity advice", navTriage: "Risk triage", navReferral: "Referral slip", navFollowup: "Follow-up",
-    languageLabel: "Language", chooseLanguage: "Choose language",
+    languageLabel: "Language", chooseLanguage: "Choose language", brandSubtitle: "COMMUNITY HEALTH GUIDE",
     heroEyebrow: "Freshwater awareness · Practical prevention · Care guidance",
     heroTitle: "Know how to protect yourself from bilharzia.",
     heroText: "Bilharzia Watch shares clear information about schistosomiasis, ways to reduce freshwater exposure, and how to ask a health worker about care.",
@@ -38,14 +38,14 @@ const translations = {
     readStudy: "Read Dawaki et al. (2016)", noticeLabel: "Important health notice", noticeLead: "Important:",
     noticeText: "Bilharzia Watch is for general education only. It cannot diagnose or rule out infection, recommend medicines, or replace professional advice.",
     footerIntro: "Community health education prototype.", sourceLabel: "Sources:",
-    footerDisclaimer: "Health guidance should be reviewed with local health professionals. This app does not collect or save personal health information."
+    footerDisclaimer: "Follow-up records and your language choice are saved only in this browser on this device; they are not sent to a server. Avoid names or unnecessary identifiers. Health guidance should be reviewed by local professionals."
   },
   ha: {
     pageTitle: "Bilharzia Watch — Kariyar lafiya da neman taimako",
     metaDescription: "Bayani kan kariya daga schistosomiasis da neman taimakon lafiya ga al'ummomin Kano.",
     homeLabel: "Shafin farko na Bilharzia Watch", navLabel: "Babban menu", navHome: "Farko", navTools: "Kayan aiki",
     navCoach: "Shawarar ayyuka", navTriage: "Gano fifiko", navReferral: "Takardar tura", navFollowup: "Bibiyar bayan",
-    languageLabel: "Harshe", chooseLanguage: "Zaɓi harshe",
+    languageLabel: "Harshe", chooseLanguage: "Zaɓi harshe", brandSubtitle: "BAYANIN LAFIYAR AL'UMMA",
     heroEyebrow: "Sanin haɗarin ruwa · Hanyoyin kariya · Neman taimakon lafiya",
     heroTitle: "Ku san yadda za ku kare kanku daga bilharziasis.",
     heroText: "Bilharzia Watch na bayar da bayani mai sauƙi game da schistosomiasis, hanyoyin rage taɓa ruwa, da neman taimakon lafiya.",
@@ -79,7 +79,7 @@ const translations = {
     readStudy: "Karanta binciken Dawaki da abokan aikinsa (2016)", noticeLabel: "Muhimmin bayanin lafiya", noticeLead: "Muhimmi:",
     noticeText: "Bilharzia Watch don ilimantarwa ne kawai. Ba ta gano ko kawar da yiwuwar cuta, ba ta ba da shawarar magani, kuma ba ta maye gurbin shawarar ƙwararren ma'aikacin lafiya.",
     footerIntro: "Samfurin manhajar ilimantar da al'umma kan lafiya.", sourceLabel: "Madogara:",
-    footerDisclaimer: "Ya kamata ƙwararrun ma'aikatan lafiya na yankin su duba bayanan kafin amfani."
+    footerDisclaimer: "Ana adana bayanan bin bayan da zaɓin harshe a wannan burauza da na'urar kawai; ba a aika su zuwa uwar garke ba. Kada ku yi amfani da suna ko lambar sirri idan ba dole ba. Ya kamata ƙwararrun ma'aikatan lafiya na yankin su duba bayanan."
   }
 };
 
@@ -98,8 +98,11 @@ function setLanguage(language) {
   languageSelect.value = language;
   languageSelect.setAttribute("aria-label", text.chooseLanguage);
 }
-languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
-setLanguage(navigator.language?.toLowerCase().startsWith("ha") ? "ha" : "en");
+languageSelect.addEventListener("change", () => {
+  window.bilharziaLanguage.set(languageSelect.value);
+  setLanguage(languageSelect.value);
+});
+setLanguage(window.bilharziaLanguage.get());
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
